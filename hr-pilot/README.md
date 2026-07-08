@@ -50,28 +50,39 @@ Studio server, or any OpenAI-compatible host).
   clean aggregate summary** (enforced server-side, not just hidden in the UI).
 - Every export writes an `AuditLog` entry (who exported what, and whether peers were revealed).
 
-## Local setup
+## Local setup (quick start)
 
-1. **Database.** Either:
-   - `docker compose up -d` (starts Postgres in a container), or
-   - point `DATABASE_URL` in `.env` at any Postgres 14+ instance you already have running.
+A fresh clone has no `.env`, no database, and no seeded data (all gitignored or DB-side), so
+first run needs a one-time bring-up. It's one command:
 
-2. **Environment.** Copy `.env.example` to `.env` and fill in real values — at minimum
-   `DATABASE_URL` and `AUTH_SECRET` (generate one with `openssl rand -base64 32`).
+```bash
+npm install         # also generates the Prisma client (postinstall)
+npm run setup       # creates .env (with secrets), provisions the DB, migrates, seeds
+npm run dev         # http://localhost:3000
+```
 
-3. **Install, migrate, seed:**
-   ```bash
-   npm install
-   npx prisma migrate deploy   # applies prisma/migrations
-   npx prisma db seed          # loads the Gaiada demo company + people
-   npm run dev
-   ```
-   The seed prints demo sign-in credentials (same password for all 8 seeded people — see
-   `prisma/content.ts` for the roster and `DEMO_PASSWORD`). The login page also has one-click
-   demo buttons for the three pilot personas (employee / manager / HR), which sign in with
-   those same real credentials — they are not a bypass of auth.
+`npm run setup` is idempotent and never drops data. It will:
 
-4. Visit `http://localhost:3000`.
+1. create `.env` from `.env.example` with freshly generated `AUTH_SECRET` / `SETTINGS_ENCRYPTION_KEY`,
+2. best-effort create the Postgres role + database named in `DATABASE_URL` (using a local
+   `postgres` superuser, or `ADMIN_DATABASE_URL` if set) — skipped automatically if the DB is
+   already reachable, e.g. when you use Docker,
+3. run `prisma migrate deploy` and seed the Gaiada demo company + people.
+
+**Database options:**
+
+- **Docker** (nothing to provision): `docker compose up -d` first — it creates `hr_pilot`
+  with the `gaiada/gaiada` credentials the default `.env` expects. Then `npm run setup`.
+- **Existing Postgres 14+:** point `DATABASE_URL` at it. If `npm run setup` can't reach a
+  superuser to auto-create the role/db, it prints the two `CREATE ROLE`/`CREATE DATABASE`
+  statements to run once, then re-run setup.
+
+Other scripts: `npm run db:migrate`, `npm run db:seed`, `npm run db:reset` (drops & re-seeds).
+
+The seed prints demo sign-in credentials (same password for all 8 seeded people — see
+`prisma/content.ts` for the roster and `DEMO_PASSWORD`). The login page also has one-click demo
+buttons for the three pilot personas (employee / manager / HR), which sign in with those same
+real credentials — they are not a bypass of auth. Visit `http://localhost:3000`.
 
 ## Configuring AI analysis
 
