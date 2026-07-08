@@ -19,9 +19,17 @@ export default async function HRRosterPage() {
             Every submission, every profile, every release decision — gathered in one quiet place. Reports unlock once all three assessments are complete.
           </p>
         </div>
-        <Link href="/hr/settings" style={{ fontSize: 11, letterSpacing: "var(--track-wide)", textTransform: "uppercase", opacity: 0.6, color: "var(--text-primary)" }}>
-          AI settings
-        </Link>
+        <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
+          <Link href="/hr/questionnaire" style={{ fontSize: 11, letterSpacing: "var(--track-wide)", textTransform: "uppercase", opacity: 0.6, color: "var(--text-primary)" }}>
+            Questionnaire
+          </Link>
+          <Link href="/hr/export" style={{ fontSize: 11, letterSpacing: "var(--track-wide)", textTransform: "uppercase", opacity: 0.6, color: "var(--text-primary)" }}>
+            Export
+          </Link>
+          <Link href="/hr/settings" style={{ fontSize: 11, letterSpacing: "var(--track-wide)", textTransform: "uppercase", opacity: 0.6, color: "var(--text-primary)" }}>
+            AI settings
+          </Link>
+        </div>
       </div>
 
       <div style={{ overflowX: "auto", marginTop: 50 }}>

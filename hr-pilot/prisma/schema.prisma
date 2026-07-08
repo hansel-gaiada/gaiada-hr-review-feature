@@ -300,6 +300,8 @@ model CycleSnapshot {
 enum AIProvider {
   ANTHROPIC
   OPENAI
+  DEEPSEEK
+  LOCAL
   CUSTOM
 }
 

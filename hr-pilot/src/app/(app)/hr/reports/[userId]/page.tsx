@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireHR } from "@/lib/session";
 import { getReportHeader, getExtractionTab, getCleanReportTab } from "@/lib/data/hr-report";
 import { getLatestAIAnalysis } from "@/lib/data/ai-analysis";
+import { resolveAIConfig } from "@/lib/ai/config";
+import { ExportControls } from "@/components/export/ExportControls";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SpiderChart } from "@/components/charts/SpiderChart";
@@ -51,6 +53,10 @@ export default async function EmployeeReportPage({
           </div>
           <div style={{ fontSize: 12, lineHeight: "18px", opacity: 0.55 }}>{header.stageNote}</div>
         </div>
+      </div>
+
+      <div style={{ marginTop: 30 }}>
+        <ExportControls base={`/api/export/results/${userId}`} chooseSections canReveal compact />
       </div>
 
       <div style={{ display: "flex", gap: 30, borderBottom: "0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)", marginTop: 40 }}>
@@ -190,7 +196,9 @@ async function CleanReportTab({ userId }: { userId: string }) {
 
 async function AITab({ userId }: { userId: string }) {
   const analysis = await getLatestAIAnalysis(userId);
-  const configured = !!(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY);
+  // Reflects both the saved /hr/settings provider and env-var fallback, across
+  // all providers (Anthropic, OpenAI, DeepSeek, local, custom).
+  const configured = !!(await resolveAIConfig());
 
   return (
     <div style={{ maxWidth: 760 }}>
@@ -206,7 +214,7 @@ async function AITab({ userId }: { userId: string }) {
       {!configured && (
         <div style={{ background: "var(--surface-card)", border: "0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)", padding: 30, marginTop: 20 }}>
           <div style={{ fontSize: 14, lineHeight: "22px", opacity: 0.75 }}>
-            No AI provider is configured yet. Add an API key at <Link href="/hr/settings" style={{ color: "var(--accent)" }}>/hr/settings</Link>, or set ANTHROPIC_API_KEY / OPENAI_API_KEY in the environment.
+            No AI provider is configured yet. Configure one at <Link href="/hr/settings" style={{ color: "var(--accent)" }}>/hr/settings</Link> (Anthropic, OpenAI, DeepSeek, a local Ollama/LM Studio server, or any OpenAI-compatible host), or set the matching keys in the environment.
           </div>
         </div>
       )}

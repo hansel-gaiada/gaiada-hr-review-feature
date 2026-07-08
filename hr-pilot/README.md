@@ -13,14 +13,42 @@ reviewer identities stay masked everywhere except an explicit, audited HR "revea
 log in, complete their own assessments, view their released results (three chart layouts); HR
 reviews every submission, runs an AI-drafted analysis, and controls release.
 
+HR can also **author the questionnaire** (competencies + statements) in-app or in bulk via CSV,
+and **export results** as CSV or branded PDF — per person or as one bundle — with the AI
+analysis backed by a **pluggable provider** (Anthropic, OpenAI, DeepSeek, a local Ollama/LM
+Studio server, or any OpenAI-compatible host).
+
 ## Stack
 
 - **Next.js 16** (App Router, Turbopack, Server Actions, Server Components)
 - **PostgreSQL + Prisma 7** (driver adapter: `@prisma/adapter-pg`)
 - **Auth.js (NextAuth v5)** — email/password (Credentials) + Google OAuth
-- **Anthropic / OpenAI / custom OpenAI-compatible** — pluggable AI analysis provider
+- **Pluggable AI** — Anthropic, OpenAI, DeepSeek, local (Ollama/LM Studio/vLLM), or any
+  OpenAI-compatible endpoint
+- **PDF export** via `pdfkit` (server-side, no headless browser); brand fonts embedded
 - Hand-rolled SVG chart components (`SpiderChart`, `TrendChart`) ported 1:1 from the design's
   `.dc.html` animation/hover math — no charting library.
+
+## Questionnaire authoring (HR → `/hr/questionnaire`)
+
+- In-app editor to add/edit/reorder competencies, rated statements, and the open prompts.
+- **CSV export** of the whole framework, and **CSV bulk import** to add/update in one shot.
+  - Format — one row per statement: `competency_key, competency_label, competency_order,
+    question_order, self_text, other_text`. The export is exactly this shape, so it round-trips.
+  - Without **Replace all**, rows are upserted (competency by key, statement by competency +
+    order). **Replace all** rebuilds the framework and is blocked once the active cycle has
+    submitted assessments, so it can never corrupt existing scores. Deleting a statement that
+    already has answers is likewise blocked.
+
+## Results export (HR → `/hr/export`, or any report/results page)
+
+- **Formats:** CSV or branded PDF (radar, competency table, growth trend, brand fonts).
+- **Scope:** an individual report, or a **bundle** of every complete profile (HR) / your team
+  (manager) in one file.
+- **Sections** are selectable for HR & managers — clean scores, raw extraction (peers masked
+  unless HR reveals), AI analysis, employee reflection. **Employees can export only their own
+  clean aggregate summary** (enforced server-side, not just hidden in the UI).
+- Every export writes an `AuditLog` entry (who exported what, and whether peers were revealed).
 
 ## Local setup
 
@@ -48,18 +76,25 @@ reviews every submission, runs an AI-drafted analysis, and controls release.
 ## Configuring AI analysis
 
 The HR "AI analysis" tab calls a real LLM to draft a narrative + recommendation from an
-employee's actual submitted scores and open answers. It needs an API key from **one** of:
+employee's actual submitted scores and open answers. Pick a provider with `AI_PROVIDER` and set
+the matching vars — or, better, configure it in-app at `/hr/settings` (any HR user; no redeploy):
 
-- `ANTHROPIC_API_KEY` (+ optional `ANTHROPIC_MODEL`, default `claude-sonnet-5`)
-- `OPENAI_API_KEY` (+ optional `OPENAI_MODEL`, default `gpt-5`)
-- A custom OpenAI-compatible endpoint via `AI_BASE_URL` + `OPENAI_API_KEY`
+| `AI_PROVIDER` | Vars | Notes |
+| --- | --- | --- |
+| `anthropic` | `ANTHROPIC_API_KEY` (+ `ANTHROPIC_MODEL`, default `claude-sonnet-5`) | Anthropic API |
+| `openai` | `OPENAI_API_KEY` (+ `OPENAI_MODEL`, default `gpt-5`) | OpenAI API |
+| `deepseek` | `DEEPSEEK_API_KEY` (+ `DEEPSEEK_MODEL`, default `deepseek-chat`) | Cheap, OpenAI-compatible |
+| `local` | `AI_BASE_URL` (e.g. `http://localhost:11434/v1`) + `AI_MODEL`; key optional | Ollama / LM Studio / vLLM running Hermes etc. |
+| `custom` | `AI_BASE_URL` + `AI_API_KEY` + `AI_MODEL` | Any OpenAI-compatible host (Together, Groq, OpenRouter, self-hosted) |
 
-...set as env vars, **or** configured by an HR user at `/hr/settings` (stored encrypted in the
-database via `SETTINGS_ENCRYPTION_KEY`; the settings-page value takes precedence over env vars).
-Without either, the AI tab shows a clear "not configured" state instead of failing.
+The `/hr/settings` value (stored encrypted via `SETTINGS_ENCRYPTION_KEY`) takes precedence over
+env vars. All non-Anthropic providers share one OpenAI-protocol client, differing only by base
+URL/model; local endpoints may run with no API key. Without any usable config, the AI tab shows
+a clear "not configured" state instead of failing.
 
 Note: a Claude **Team/Pro** plan is for chat on claude.ai and does not include API access — you
-need a separate Anthropic API key (console.anthropic.com) even if it belongs to the same org.
+need a separate Anthropic API key (console.anthropic.com), or use DeepSeek / a local model to
+avoid per-call cost entirely.
 
 ## Google sign-in
 
@@ -93,9 +128,6 @@ system meant making a few decisions the mockup didn't have to:
   data-model change.
 - **Peer assignment.** Who reviews whom is seeded data (`prisma/content.ts`), not yet an
   admin-facing tool — a real rollout needs an HR-facing peer-assignment screen.
-- **Competency framework editing.** The 7 competencies / 14 statements are seeded, not yet
-  editable through the UI (would be a straightforward CRUD addition on top of the existing
-  `Competency`/`Question` tables).
 - **Demo data note.** Maya Kirana's own self-assessment is deliberately left incomplete at seed
   time (unlike the mockup) so the live "employee" login has a real self-assessment to walk
   through interactively rather than a pre-filled one.
@@ -107,7 +139,10 @@ prisma/                   schema, migrations, seed script + demo content
 src/lib/domain/           pure scoring + access-control logic (no I/O)
 src/lib/data/             Prisma-backed read models per page (dashboard/results/report/...)
 src/lib/ai/               provider-agnostic AI analysis generation + settings encryption
+src/lib/export/           results export: access rules, payload builder, CSV + PDF renderers
+src/lib/data/questionnaire.ts  framework read/serialize + CSV parse/import (with guards)
 src/app/(app)/            authenticated routes (dashboard, assessment, results, hr/*)
+src/app/api/export/       results export endpoints (individual + bundle); questionnaire CSV
 src/app/actions/          server actions (mutations), one file per feature area
 src/components/charts/    SpiderChart / TrendChart (ported from the design's SVG math)
 src/app/globals.css       design tokens + component classes ported from the design bundle

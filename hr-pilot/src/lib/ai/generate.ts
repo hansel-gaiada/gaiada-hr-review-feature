@@ -87,7 +87,14 @@ export async function generateAIAnalysis(subjectId: string, generatedById: strin
     const block = msg.content.find((b) => b.type === "text");
     raw = block && block.type === "text" ? block.text : "";
   } else {
-    const client = new OpenAI({ apiKey: config.apiKey, baseURL: config.baseUrl });
+    // OpenAI, DeepSeek, local (Ollama/LM Studio/vLLM) and custom hosts all
+    // speak the OpenAI chat-completions protocol; they differ only by base URL.
+    // Local servers commonly ignore the API key, but the SDK requires a
+    // non-empty string, so pass a harmless placeholder when none is set.
+    const client = new OpenAI({
+      apiKey: config.apiKey || "not-required",
+      baseURL: config.baseUrl,
+    });
     const completion = await client.chat.completions.create({
       model: config.model,
       messages: [{ role: "user", content: prompt }],

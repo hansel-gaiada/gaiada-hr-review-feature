@@ -6,7 +6,12 @@ import { SettingsForm } from "./SettingsForm";
 export default async function HRSettingsPage() {
   await requireHR();
   const setting = await prisma.systemSetting.findUnique({ where: { id: "singleton" } });
-  const envConfigured = !!(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY);
+  const envConfigured = !!(
+    process.env.ANTHROPIC_API_KEY ||
+    process.env.OPENAI_API_KEY ||
+    process.env.DEEPSEEK_API_KEY ||
+    (process.env.AI_PROVIDER?.toLowerCase() === "local" && process.env.AI_BASE_URL)
+  );
 
   return (
     <div style={{ animation: "fadeUp 520ms var(--ease-luxury) both" }}>
@@ -22,7 +27,12 @@ export default async function HRSettingsPage() {
           ? "Using environment variables (no override saved here yet)."
           : "Not configured yet — the AI analysis tab will show a 'not configured' state until a key is added."}
       </div>
-      <SettingsForm currentProvider={setting?.aiProvider ?? null} />
+      <SettingsForm
+        currentProvider={setting?.aiProvider ?? null}
+        currentModel={setting?.aiModel ?? null}
+        currentBaseUrl={setting?.aiBaseUrl ?? null}
+        hasStoredKey={!!setting?.aiApiKeyEncrypted}
+      />
     </div>
   );
 }

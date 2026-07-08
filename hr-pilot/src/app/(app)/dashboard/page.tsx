@@ -62,7 +62,15 @@ export default async function DashboardPage() {
 
       {data.isManager && (
         <div style={{ marginTop: 60 }}>
-          <div style={{ fontSize: 12, lineHeight: "18px", letterSpacing: "var(--track-wide)", textTransform: "uppercase", opacity: 0.7 }}>Your team · management assessments</div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 15, flexWrap: "wrap" }}>
+            <div style={{ fontSize: 12, lineHeight: "18px", letterSpacing: "var(--track-wide)", textTransform: "uppercase", opacity: 0.7 }}>Your team · management assessments</div>
+            {data.canExportTeam && (
+              <div style={{ display: "flex", gap: 15 }}>
+                <a href="/api/export/bundle?format=pdf" style={{ fontSize: 11, letterSpacing: "var(--track-wide)", textTransform: "uppercase", color: "var(--accent)" }}>Export team · PDF</a>
+                <a href="/api/export/bundle?format=csv" style={{ fontSize: 11, letterSpacing: "var(--track-wide)", textTransform: "uppercase", color: "var(--accent)" }}>CSV</a>
+              </div>
+            )}
+          </div>
           <Separator style={{ marginTop: 15 }} />
           {data.teamRows.map((r) => (
             <div key={r.userId} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "15px 20px", padding: "25px 0", borderBottom: "0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)" }}>

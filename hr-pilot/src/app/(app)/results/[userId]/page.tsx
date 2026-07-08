@@ -4,6 +4,8 @@ import { getResultsViewModel } from "@/lib/data/results";
 import { Badge } from "@/components/ui/Badge";
 import { SpiderChart } from "@/components/charts/SpiderChart";
 import { TrendChart } from "@/components/charts/TrendChart";
+import { ExportControls } from "@/components/export/ExportControls";
+import { resolveExportAccess } from "@/lib/export/access";
 
 type Layout = "gallery" | "overlay" | "focus";
 
@@ -24,6 +26,10 @@ export default async function ResultsPage({
   if (!vm) {
     return <div>Profile not found.</div>;
   }
+
+  const exportAccess = vm.open
+    ? await resolveExportAccess({ id: user.id, role: user.role }, userId)
+    : { allowed: false, availableSections: [], aggregateOnly: false, canRevealPeers: false };
 
   return (
     <div style={{ animation: "fadeUp 520ms var(--ease-luxury) both" }}>
@@ -63,6 +69,17 @@ export default async function ResultsPage({
               <div style={{ fontSize: 12, lineHeight: "18px", color: "var(--accent)", marginTop: 2 }}>{vm.delta}</div>
             </div>
           </div>
+
+          {exportAccess.allowed && (
+            <div style={{ marginTop: 30 }}>
+              <ExportControls
+                base={`/api/export/results/${userId}`}
+                chooseSections={!exportAccess.aggregateOnly}
+                canReveal={exportAccess.canRevealPeers}
+                compact
+              />
+            </div>
+          )}
 
           <div style={{ display: "flex", gap: 30, borderBottom: "0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)", marginTop: 40 }}>
             {(["gallery", "overlay", "focus"] as Layout[]).map((l) => (

@@ -128,6 +128,9 @@ export async function getStaffDashboardData(userId: string) {
     progressLabel: `${doneTasks} of ${totalTasks} assessments complete`,
     resultsReleased: myBundle.isComplete && myStage >= 2,
     resultsSealed: !(myBundle.isComplete && myStage >= 2),
+    // A team bundle export is only meaningful once at least one report is
+    // viewable (released to management + complete).
+    canExportTeam: teamRows.some((r) => r.canView),
   };
 }
 

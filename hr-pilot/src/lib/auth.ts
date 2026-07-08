@@ -46,6 +46,9 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
+  // Self-hosted behind our own domain / reverse proxy. Auth.js requires this
+  // in production (dev implies it); AUTH_URL/NEXTAUTH_URL sets the canonical host.
+  trustHost: true,
   pages: { signIn: "/login", error: "/login" },
   providers,
   callbacks: {
