@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* Gaiada Luxury Minimalist Design System tokens, ported from the Claude Design handoff bundle. */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/CormorantGaramond-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/CormorantGaramond-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Inter-Bold.woff") format("woff");
+}
+
+:root {
+  /* ---- Tier 1 · Primitives ---- */
+  --primitive-off-white: #f4f1ea;
+  --primitive-off-black: #1a1916;
+  --primitive-bronze: #6e5a43;
+  --primitive-champagne: #a39174;
+  --primitive-paper: #fbfaf6;
+
+  /* ---- Tier 2 · Brand ---- */
+  --brand-color-primary: var(--primitive-bronze);
+  --brand-color-secondary: var(--primitive-champagne);
+  --brand-color-bg: var(--primitive-off-white);
+  --brand-color-text-dark: var(--primitive-off-black);
+
+  /* ---- Tier 3 · Semantic ---- */
+  --surface-page: var(--brand-color-bg);
+  --surface-card: var(--primitive-paper);
+  --text-primary: var(--brand-color-text-dark);
+  --text-on-accent: var(--brand-color-bg);
+  --accent: var(--brand-color-primary);
+  --accent-secondary: var(--brand-color-secondary);
+  --hairline: var(--brand-color-text-dark);
+
+  --opacity-muted: 0.6;
+  --opacity-fade: 0.55;
+  --opacity-hairline: 0.18;
+
+  /* ---- Type ---- */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --track-normal: 0em;
+  --track-wide: 0.1em;
+  --h1-size: 40px; --h1-line: 60px;
+  --h2-size: 32px; --h2-line: 50px;
+  --h3-size: 24px; --h3-line: 40px;
+  --body-lg-size: 18px; --body-lg-line: 30px;
+  --body-md-size: 16px; --body-md-line: 25px;
+  --body-sm-size: 14px; --body-sm-line: 25px;
+  --caption-size: 12px; --caption-line: 18px;
+
+  /* ---- Spacing / geometry ---- */
+  --space-10: 10px; --space-15: 15px; --space-20: 20px; --space-30: 30px;
+  --space-40: 40px; --space-50: 50px; --space-60: 60px; --space-100: 100px;
+  --section-max-width: 1340px;
+  --button-height-md: 40px;
+  --button-height-sm: 35px;
+  --card-padding: 30px;
+  --hairline-weight: 0.5px;
+  --input-underline: 0.5px;
+
+  /* ---- Motion ---- */
+  --ease-luxury: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-quick: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-secondary); }
+button { cursor: pointer; font-family: inherit; }
+textarea, input { font-family: var(--font-body); }
+textarea::placeholder, input::placeholder { color: color-mix(in srgb, var(--text-primary) 35%, transparent); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes drawRing { from { stroke-dashoffset: 264; } to { stroke-dashoffset: 0; } }
+@keyframes drawCheck { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+
+/* ---------------------------------------------------------------------
+   BUTTON
+   --------------------------------------------------------------------- */
+.luxury-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: var(--hairline-weight) solid transparent;
+  border-radius: 0;
+  padding-inline: var(--space-30);
+  transition: background-color var(--dur-base) var(--ease-luxury),
+              color var(--dur-base) var(--ease-luxury),
+              opacity var(--dur-base) var(--ease-luxury),
+              border-color var(--dur-base) var(--ease-luxury);
+}
+.luxury-btn:focus-visible { outline: var(--hairline-weight) solid var(--accent); outline-offset: 3px; }
+.luxury-btn--md { height: var(--button-height-md); font-size: var(--body-sm-size); line-height: var(--body-sm-line); }
+.luxury-btn--sm { height: var(--button-height-sm); font-size: var(--caption-size); line-height: var(--caption-line); }
+.luxury-btn--ghost { background: transparent; color: var(--text-primary); border-color: var(--text-primary); }
+.luxury-btn--ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); opacity: var(--opacity-fade); }
+.luxury-btn--solid { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
+.luxury-btn--solid:hover { opacity: var(--opacity-fade); }
+.luxury-btn:disabled, .luxury-btn[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
+
+/* ---------------------------------------------------------------------
+   BADGE
+   --------------------------------------------------------------------- */
+.luxury-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  min-width: 80px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-size: var(--caption-size);
+  line-height: 1;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border: var(--hairline-weight) solid var(--text-primary);
+  color: var(--text-primary);
+  background: transparent;
+  border-radius: 0;
+}
+.luxury-badge--accent { color: var(--accent); border-color: var(--accent); }
+.luxury-badge--outline { color: var(--text-primary); border-color: var(--text-primary); }
+
+/* ---------------------------------------------------------------------
+   FLOATING INPUT
+   --------------------------------------------------------------------- */
+.luxury-field { position: relative; display: flex; flex-direction: column; padding-top: var(--space-20); }
+.luxury-field__input {
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-line);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-bottom: var(--input-underline) solid var(--accent);
+  padding: var(--space-10) 0;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--dur-base) var(--ease-luxury);
+}
+.luxury-field__input::placeholder { color: transparent; }
+.luxury-field__label {
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-20) + var(--space-10));
+  font-family: var(--font-body);
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-line);
+  color: var(--text-primary);
+  opacity: var(--opacity-muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform var(--dur-base) var(--ease-luxury), opacity var(--dur-base) var(--ease-luxury);
+}
+.luxury-field__input:focus + .luxury-field__label,
+.luxury-field__input:not(:placeholder-shown) + .luxury-field__label {
+  transform: translateY(-22px) scale(0.875);
+  opacity: 1;
+}
+.luxury-field__input:focus { border-bottom-color: var(--accent); }
+.luxury-field__error {
+  font-family: var(--font-body);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  color: var(--accent);
+  opacity: var(--opacity-muted);
+  margin-top: var(--space-10);
+}
+
+/* ---------------------------------------------------------------------
+   SEPARATOR
+   --------------------------------------------------------------------- */
+.luxury-separator { background: var(--hairline); opacity: var(--opacity-hairline); border: none; }
+.luxury-separator--h { width: 100%; height: var(--hairline-weight); margin: 0; }

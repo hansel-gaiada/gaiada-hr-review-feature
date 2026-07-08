@@ -1,0 +1,345 @@
+// Gaiada People & Performance — HR Assessment schema
+// Generated client output kept in src/generated/prisma (Next 16 + Prisma "prisma-client" generator).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js (NextAuth v5) tables — standard shape expected by @auth/prisma-adapter
+// ---------------------------------------------------------------------------
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Organization & people
+// ---------------------------------------------------------------------------
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  users        User[]
+  competencies Competency[]
+  cycles       AssessmentCycle[]
+}
+
+enum SystemRole {
+  STAFF
+  HR
+}
+
+model User {
+  id             String     @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  email         String    @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  name          String
+  firstName     String
+  image         String?
+
+  systemRole   SystemRole @default(STAFF)
+  roleTitle    String
+  department   String
+  benchmarkKey String? // groups people into a benchmark polygon, e.g. "web", "cre"
+
+  managerId String?
+  manager   User?  @relation("ManagerToReports", fields: [managerId], references: [id])
+  reports   User[] @relation("ManagerToReports")
+
+  createdAt DateTime @default(now())
+
+  accounts Account[]
+  sessions Session[]
+
+  assessmentsGiven    Assessment[]        @relation("Assessor")
+  assessmentsAbout    Assessment[]        @relation("Subject")
+  releases            ProfileRelease[]    @relation("ReleaseSubject")
+  releaseChanges      ProfileRelease[]    @relation("ReleaseActor")
+  reflectionRequests  ReflectionRequest[] @relation("ReflectionSubject")
+  reflectionRequestedBy ReflectionRequest[] @relation("ReflectionRequester")
+  cycleSnapshots      CycleSnapshot[]
+  aiAnalyses          AIAnalysis[]        @relation("AIAnalysisSubject")
+  aiAnalysesGenerated AIAnalysis[]        @relation("AIAnalysisActor")
+  auditLogsActed      AuditLog[]          @relation("AuditActor")
+  auditLogsTargeted   AuditLog[]          @relation("AuditTarget")
+}
+
+// ---------------------------------------------------------------------------
+// Competency framework & question bank
+// ---------------------------------------------------------------------------
+
+model Competency {
+  id             String @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  key       String // short label, e.g. "Craft"
+  fullLabel String // e.g. "Craft & Expertise"
+  order     Int
+
+  questions  Question[]
+  benchmarks Benchmark[]
+
+  @@unique([organizationId, key])
+}
+
+model Question {
+  id           String @id @default(cuid())
+  competencyId String
+  competency   Competency @relation(fields: [competencyId], references: [id])
+  order        Int
+
+  selfText  String // statement phrased in first person, for self-assessment
+  otherText String // statement phrased in third person, for peer/management review
+
+  answers AnswerScale[]
+
+  @@unique([competencyId, order])
+}
+
+enum OpenPromptKind {
+  ASSESSMENT
+  REFLECTION
+}
+
+model OpenQuestionPrompt {
+  id                String         @id @default(cuid())
+  kind              OpenPromptKind
+  order             Int
+  selfPrompt        String
+  otherPromptTemplate String? // uses {first} placeholder; null for reflection prompts
+
+  answers AnswerOpen[]
+
+  @@unique([kind, order])
+}
+
+// ---------------------------------------------------------------------------
+// Assessment cycles & submissions
+// ---------------------------------------------------------------------------
+
+model AssessmentCycle {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  label    String // e.g. "2025 Year-End"
+  order    Int
+  isActive Boolean @default(false)
+  opensAt  DateTime?
+  closesAt DateTime?
+
+  assessments Assessment[]
+  releases    ProfileRelease[]
+  reflectionRequests ReflectionRequest[]
+  aiAnalyses  AIAnalysis[]
+
+  @@unique([organizationId, label])
+}
+
+enum AssessmentType {
+  SELF
+  PEER
+  MANAGEMENT
+  QUALITATIVE
+}
+
+enum AssessmentStatus {
+  IN_PROGRESS
+  SUBMITTED
+}
+
+model Assessment {
+  id      String @id @default(cuid())
+  cycleId String
+  cycle   AssessmentCycle @relation(fields: [cycleId], references: [id])
+
+  type AssessmentType
+
+  assessorId String
+  assessor   User   @relation("Assessor", fields: [assessorId], references: [id])
+  subjectId  String
+  subject    User   @relation("Subject", fields: [subjectId], references: [id])
+
+  status      AssessmentStatus @default(IN_PROGRESS)
+  startedAt   DateTime         @default(now())
+  submittedAt DateTime?
+
+  scaleAnswers AnswerScale[]
+  openAnswers  AnswerOpen[]
+
+  @@unique([cycleId, type, assessorId, subjectId])
+}
+
+model AnswerScale {
+  id           String @id @default(cuid())
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  questionId   String
+  question     Question   @relation(fields: [questionId], references: [id])
+  value        Int // 1..5
+
+  @@unique([assessmentId, questionId])
+}
+
+model AnswerOpen {
+  id           String @id @default(cuid())
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  promptId     String
+  prompt       OpenQuestionPrompt @relation(fields: [promptId], references: [id])
+  text         String @db.Text
+
+  @@unique([assessmentId, promptId])
+}
+
+// ---------------------------------------------------------------------------
+// Release workflow, reflections, benchmarks, history
+// ---------------------------------------------------------------------------
+
+model ProfileRelease {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation("ReleaseSubject", fields: [userId], references: [id])
+  cycleId String
+  cycle   AssessmentCycle @relation(fields: [cycleId], references: [id])
+
+  stage     Int      @default(0) // 0 sealed, 1 with management, 2 released
+  updatedAt DateTime @updatedAt
+  updatedById String?
+  updatedBy   User?  @relation("ReleaseActor", fields: [updatedById], references: [id])
+
+  @@unique([userId, cycleId])
+}
+
+model ReflectionRequest {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation("ReflectionSubject", fields: [userId], references: [id])
+  cycleId String
+  cycle   AssessmentCycle @relation(fields: [cycleId], references: [id])
+
+  requestedById String
+  requestedBy   User     @relation("ReflectionRequester", fields: [requestedById], references: [id])
+  requestedAt   DateTime @default(now())
+  fulfilledAt   DateTime?
+
+  @@unique([userId, cycleId])
+}
+
+model Benchmark {
+  id           String @id @default(cuid())
+  benchmarkKey String
+  competencyId String
+  competency   Competency @relation(fields: [competencyId], references: [id])
+  value        Float
+
+  @@unique([benchmarkKey, competencyId])
+}
+
+model CycleSnapshot {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  label        String // historical cycle label, e.g. "2024 · I"
+  order        Int
+  overallScore Float
+
+  @@unique([userId, label])
+}
+
+// ---------------------------------------------------------------------------
+// AI analysis
+// ---------------------------------------------------------------------------
+
+enum AIProvider {
+  ANTHROPIC
+  OPENAI
+  CUSTOM
+}
+
+model AIAnalysis {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation("AIAnalysisSubject", fields: [userId], references: [id])
+  cycleId String
+  cycle   AssessmentCycle @relation(fields: [cycleId], references: [id])
+
+  provider    AIProvider
+  model       String
+  paragraphs  Json // string[]
+  strengths   Json // string[]
+  growths     Json // string[]
+  recommendation String @db.Text
+
+  generatedAt   DateTime @default(now())
+  generatedById String?
+  generatedBy   User?    @relation("AIAnalysisActor", fields: [generatedById], references: [id])
+}
+
+// A single row (id = "singleton") holding the org's AI provider configuration,
+// editable by HR from /hr/settings. Falls back to env vars when absent.
+model SystemSetting {
+  id            String     @id @default("singleton")
+  aiProvider    AIProvider?
+  aiApiKeyEncrypted String? @db.Text
+  aiModel       String?
+  aiBaseUrl     String?
+  updatedAt     DateTime   @updatedAt
+}
+
+model AuditLog {
+  id       String   @id @default(cuid())
+  action   String
+  actorId  String
+  actor    User     @relation("AuditActor", fields: [actorId], references: [id])
+  targetId String?
+  target   User?    @relation("AuditTarget", fields: [targetId], references: [id])
+  metadata Json?
+  createdAt DateTime @default(now())
+}
