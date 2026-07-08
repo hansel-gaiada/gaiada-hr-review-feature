@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/components/components.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/styles.css">
+  <script src="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/_ds_bundle.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface-page); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-secondary); }
+    button { cursor: pointer; }
+    textarea { font-family: var(--font-body); }
+    textarea::placeholder, input::placeholder { color: color-mix(in srgb, var(--text-primary) 35%, transparent); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes drawRing { from { stroke-dashoffset: 264; } to { stroke-dashoffset: 0; } }
+    @keyframes drawCheck { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+  </style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-page);color:var(--text-primary);font-family:var(--font-body)">
+
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Login" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px">
+      <div style="width:100%;max-width:920px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:fadeUp 520ms var(--ease-luxury) both">
+        <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Gaia Digital Agency &middot; People &amp; Performance</div>
+        <h1 style="font-family:var(--font-display);font-weight:700;font-size:clamp(36px,6vw,52px);line-height:1.2;margin:20px 0 15px">The Mid-Year Review.</h1>
+        <p style="font-size:18px;line-height:30px;max-width:560px;margin:0;opacity:0.75">Three perspectives, one honest portrait. Sign in to complete your assessments &mdash; quietly, carefully, and at your own pace.</p>
+        <div style="width:60px;height:0.5px;background:var(--hairline);opacity:0.3;margin:40px 0"></div>
+        <div style="width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center">
+          <div class="luxury-field" style="width:100%">
+            <input class="luxury-field__input" id="pilot-email" type="email" placeholder="Work email" value="{{ email }}" onChange="{{ emailChange }}">
+            <label class="luxury-field__label" for="pilot-email">Work email</label>
+          </div>
+          <sc-if value="{{ hasEmailError }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:12px;line-height:18px;color:var(--accent);opacity:0.8;margin-top:10px">{{ emailError }}</div>
+          </sc-if>
+          <button class="luxury-btn luxury-btn--md luxury-btn--ghost" onClick="{{ tryEmail }}" style="margin-top:20px">Request access</button>
+        </div>
+        <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;margin:50px 0 20px">Or enter the pilot as</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;width:100%;max-width:880px">
+          <sc-for list="{{ personas }}" as="p" hint-placeholder-count="3">
+            <div role="button" tabindex="0" onClick="{{ p.enter }}" style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px;text-align:left;cursor:pointer;transition:border-color 280ms var(--ease-luxury)" style-hover="border-color:var(--accent)">
+              <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">{{ p.tag }}</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:32px;margin-top:15px">{{ p.name }}</div>
+              <div style="font-size:12px;line-height:18px;opacity:0.6;margin-top:4px">{{ p.role }}</div>
+              <div style="font-size:14px;line-height:22px;opacity:0.65;margin-top:15px">{{ p.note }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;line-height:18px;opacity:0.5;margin-top:60px">&copy; MMXXVI Gaia Digital Agency</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;flex-direction:column">
+      <header style="min-height:80px;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 30px;padding:10px max(20px, calc((100% - 1340px) / 2))">
+        <div style="display:flex;align-items:center;gap:20px">
+          <div role="button" tabindex="0" onClick="{{ goHome }}" style="cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:26px;line-height:35px">Gaiada</div>
+          <div style="width:0.5px;height:20px;background:var(--hairline);opacity:0.25"></div>
+          <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">People &amp; Performance</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          <span role="button" tabindex="0" onClick="{{ goHome }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.6;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">Dashboard</span>
+          <span class="luxury-badge luxury-badge--outline">{{ roleTag }}</span>
+          <span style="font-size:14px;line-height:25px">{{ userName }}</span>
+          <span role="button" tabindex="0" onClick="{{ signOut }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.6;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">Sign out</span>
+        </div>
+      </header>
+      <main style="flex:1;width:100%;max-width:1140px;margin:0 auto;padding:50px 20px 100px">
+
+        <sc-if value="{{ isStaffHome }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Dashboard" style="animation:fadeUp 520ms var(--ease-luxury) both">
+            <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">MMXXVI &middot; Mid-Year Review &mdash; open until 31 July</div>
+            <h1 style="font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.25;margin:15px 0 10px">Welcome back, {{ userFirst }}.</h1>
+            <p style="font-size:16px;line-height:25px;opacity:0.65;max-width:620px;margin:0">{{ homeIntro }}</p>
+            <div style="margin-top:40px;max-width:620px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+                <span style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.7">{{ progressLabel }}</span>
+                <span style="font-size:12px;line-height:18px;opacity:0.55">{{ progressPctLabel }}</span>
+              </div>
+              <div style="height:2px;background:color-mix(in srgb, var(--hairline) 12%, transparent)">
+                <div style="height:2px;background:var(--accent);width:{{ progressPct }};transition:width 520ms var(--ease-luxury)"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:60px">
+              <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.7">Your assessments</div>
+              <div style="height:0.5px;background:var(--hairline);opacity:0.18;margin-top:15px"></div>
+              <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="3">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px 20px;padding:30px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)">
+                  <div>
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">{{ t.kind }}</div>
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:32px;margin-top:8px">{{ t.title }}</div>
+                    <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:4px">{{ t.meta }}</div>
+                  </div>
+                  <div>
+                    <sc-if value="{{ t.done }}" hint-placeholder-val="{{ false }}">
+                      <span class="luxury-badge luxury-badge--accent">Complete</span>
+                    </sc-if>
+                    <sc-if value="{{ t.todo }}" hint-placeholder-val="{{ true }}">
+                      <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ t.go }}">{{ t.cta }}</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:15px">Peer reviews are anonymized before anyone &mdash; including management &mdash; reads them.</div>
+            </div>
+
+            <sc-if value="{{ isManager }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:60px">
+                <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.7">Your team &middot; management assessments</div>
+                <div style="height:0.5px;background:var(--hairline);opacity:0.18;margin-top:15px"></div>
+                <sc-for list="{{ teamRows }}" as="r" hint-placeholder-count="4">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px 20px;padding:25px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)">
+                    <div>
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:30px">{{ r.name }}</div>
+                      <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:2px">{{ r.role }}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+                      <sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}">
+                        <span class="luxury-badge luxury-badge--accent">Assessed</span>
+                      </sc-if>
+                      <sc-if value="{{ r.todo }}" hint-placeholder-val="{{ true }}">
+                        <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ r.go }}">{{ r.cta }}</button>
+                      </sc-if>
+                      <sc-if value="{{ r.canView }}" hint-placeholder-val="{{ false }}">
+                        <span role="button" tabindex="0" onClick="{{ r.view }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent);cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:0.6">View profile</span>
+                      </sc-if>
+                      <sc-if value="{{ r.canAsk }}" hint-placeholder-val="{{ false }}">
+                        <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ r.ask }}">Request reflection</button>
+                      </sc-if>
+                      <sc-if value="{{ r.asked }}" hint-placeholder-val="{{ false }}">
+                        <span class="luxury-badge luxury-badge--outline" style="opacity:0.7">Reflection requested</span>
+                      </sc-if>
+                      <sc-if value="{{ r.gotR }}" hint-placeholder-val="{{ false }}">
+                        <span class="luxury-badge luxury-badge--accent">Reflection received</span>
+                      </sc-if>
+                      <sc-if value="{{ r.sealed }}" hint-placeholder-val="{{ false }}">
+                        <span class="luxury-badge luxury-badge--outline" style="opacity:0.6">Sealed</span>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <div style="margin-top:60px;background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+              <div>
+                <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Your profile &middot; 2025 year-end</div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:32px;margin-top:10px">The shape of your year.</div>
+                <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:4px">{{ resultsMeta }}</div>
+              </div>
+              <div>
+                <sc-if value="{{ resultsReleased }}" hint-placeholder-val="{{ false }}">
+                  <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ viewOwnResults }}">View results</button>
+                </sc-if>
+                <sc-if value="{{ resultsSealed }}" hint-placeholder-val="{{ true }}">
+                  <span class="luxury-badge luxury-badge--outline" style="opacity:0.6">Sealed</span>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isHRHome }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="HR Review Room" style="animation:fadeUp 520ms var(--ease-luxury) both">
+            <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">People &amp; Culture &middot; MMXXVI Mid-Year</div>
+            <h1 style="font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.25;margin:15px 0 10px">The review room.</h1>
+            <p style="font-size:16px;line-height:25px;opacity:0.65;max-width:620px;margin:0">Every submission, every profile, every release decision &mdash; gathered in one quiet place. Reports unlock once all three assessments are complete.</p>
+            <div style="overflow-x:auto;margin-top:50px">
+              <div style="min-width:820px">
+                <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr 0.8fr 2fr;gap:15px;padding:0 0 15px;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 25%, transparent)">
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Employee</span>
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Self</span>
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Peers</span>
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Management</span>
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Profile</span>
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Actions</span>
+                </div>
+                <sc-for list="{{ roster }}" as="r" hint-placeholder-count="4">
+                  <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr 0.8fr 2fr;gap:15px;align-items:center;padding:25px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)">
+                    <div>
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:20px;line-height:28px">{{ r.name }}</div>
+                      <div style="font-size:12px;line-height:18px;opacity:0.55">{{ r.role }}</div>
+                    </div>
+                    <span style="font-size:12px;line-height:18px;opacity:0.7">{{ r.selfS }}</span>
+                    <span style="font-size:12px;line-height:18px;opacity:0.7">{{ r.peerS }}</span>
+                    <span style="font-size:12px;line-height:18px;opacity:0.7">{{ r.mgmtS }}</span>
+                    <span style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:28px">{{ r.overall }}</span>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                      <sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ false }}">
+                        <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ r.open }}">Open report</button>
+                        <span class="luxury-badge luxury-badge--outline" style="opacity:0.7">{{ r.stageLabel }}</span>
+                        <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ r.stageGo }}">{{ r.stageCta }}</button>
+                      </sc-if>
+                      <sc-if value="{{ r.pending }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-size:12px;line-height:18px;opacity:0.5">{{ r.note }}</span>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:15px">Release happens in two stages &mdash; first to the employee&rsquo;s manager, who may request a written reflection, then to the employee. No one ever sees another person&rsquo;s profile; peer identities stay masked at every level.</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Questionnaire" style="max-width:760px;margin:0 auto">
+
+            <sc-if value="{{ qsIntro }}" hint-placeholder-val="{{ false }}">
+              <div style="animation:fadeUp 520ms var(--ease-luxury) both">
+                <span role="button" tabindex="0" onClick="{{ exitQuiz }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">&larr; Dashboard</span>
+                <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent);margin-top:40px">{{ quizEyebrow }}</div>
+                <h1 style="font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.25;margin:15px 0 10px">{{ quizTitle }}</h1>
+                <p style="font-size:18px;line-height:30px;opacity:0.7;max-width:560px;margin:0">{{ quizIntro }}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:20px 50px;margin-top:40px">
+                  <sc-for list="{{ metaStats }}" as="m" hint-placeholder-count="3">
+                    <div><div style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:32px">{{ m.v }}</div><div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">{{ m.label }}</div></div>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ quizAnonNote }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:20px 30px;margin-top:30px;max-width:560px">
+                    <div style="font-size:14px;line-height:22px;opacity:0.7">Your answers are sealed and anonymized before anyone reads them. {{ quizSubject }} will see themes, never names.</div>
+                  </div>
+                </sc-if>
+                <button class="luxury-btn luxury-btn--md luxury-btn--solid" onClick="{{ beginQuiz }}" style="margin-top:40px">Begin</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ qsQuestion }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">{{ qNumLabel }}</span>
+                  <span class="luxury-badge luxury-badge--outline" style="opacity:0.8">{{ qComp }}</span>
+                </div>
+                <div style="height:2px;background:color-mix(in srgb, var(--hairline) 12%, transparent);margin-top:15px">
+                  <div style="height:2px;background:var(--accent);width:{{ qPct }};transition:width 280ms var(--ease-luxury)"></div>
+                </div>
+                <div style="display:flex;gap:4px;margin-top:8px">
+                  <sc-for list="{{ qDots }}" as="dt" hint-placeholder-count="16">
+                    <div style="height:2px;flex:1;background:{{ dt.bg }};transition:background 280ms var(--ease-luxury)"></div>
+                  </sc-for>
+                </div>
+                <div key="{{ qKey }}" style="font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.35;margin-top:50px;min-height:120px;animation:fadeUp 360ms var(--ease-luxury) both">{{ statementText }}</div>
+                <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:40px">
+                  <sc-for list="{{ scaleOpts }}" as="o" hint-placeholder-count="5">
+                    <div role="button" tabindex="0" onClick="{{ o.pick }}" style="border:0.5px solid color-mix(in srgb, var(--hairline) 25%, transparent);padding:18px 6px 14px;text-align:center;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }};transition:background 180ms var(--ease-luxury),color 180ms var(--ease-luxury),border-color 180ms var(--ease-luxury)" style-hover="border-color:var(--accent)">
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:30px">{{ o.n }}</div>
+                      <div style="font-size:10px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.7;margin-top:6px">{{ o.label }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;min-height:35px">
+                  <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+                    <span role="button" tabindex="0" onClick="{{ backQ }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">&larr; Previous</span>
+                  </sc-if>
+                  <sc-if value="{{ showNext }}" hint-placeholder-val="{{ false }}">
+                    <button class="luxury-btn luxury-btn--sm luxury-btn--ghost" onClick="{{ nextQ }}">Next</button>
+                  </sc-if>
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.4">Press 1 – 5</span>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ qsMilestone }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center;padding:80px 0;animation:fadeUp 520ms var(--ease-luxury) both">
+                <div style="width:60px;height:0.5px;background:var(--accent);margin:0 auto"></div>
+                <div style="font-family:var(--font-display);font-weight:700;font-style:italic;font-size:clamp(36px,5vw,48px);line-height:1.2;margin-top:30px">Halfway there.</div>
+                <p style="font-size:16px;line-height:25px;opacity:0.6;max-width:400px;margin:15px auto 0">{{ milesBody }}</p>
+                <div style="max-width:300px;margin:20px auto 0">
+                  <dc-import name="SpiderChart" labels="{{ axisLabelsQ }}" series="{{ milestoneSeries }}" show-legend="{{ false }}" show-values="{{ false }}" hint-size="100%,260px"></dc-import>
+                  <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:5px">Your portrait &mdash; half-drawn.</div>
+                </div>
+                <button class="luxury-btn luxury-btn--md luxury-btn--ghost" onClick="{{ milesGo }}" style="margin-top:30px">Continue</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ qsOpen }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+                  <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">{{ qNumLabel }}</span>
+                  <span class="luxury-badge luxury-badge--outline" style="opacity:0.8">In your words</span>
+                </div>
+                <div style="height:2px;background:color-mix(in srgb, var(--hairline) 12%, transparent);margin-top:15px">
+                  <div style="height:2px;background:var(--accent);width:{{ qPct }};transition:width 280ms var(--ease-luxury)"></div>
+                </div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.35;margin-top:50px">{{ openPrompt }}</div>
+                <textarea value="{{ openValue }}" onChange="{{ openChange }}" placeholder="Write freely — a sentence or two is plenty." style="width:100%;margin-top:40px;background:transparent;border:none;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 35%, transparent);padding:10px 0 15px;font-size:16px;line-height:25px;min-height:110px;resize:vertical;outline:none;color:var(--text-primary)" style-focus="border-bottom-color:var(--accent)"></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:30px">
+                  <span role="button" tabindex="0" onClick="{{ backQ }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">&larr; Previous</span>
+                  <button class="luxury-btn luxury-btn--md luxury-btn--ghost" onClick="{{ openNext }}">{{ openCta }}</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ qsReview }}" hint-placeholder-val="{{ false }}">
+              <div style="animation:fadeUp 520ms var(--ease-luxury) both">
+                <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Review</div>
+                <h2 style="font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4vw,36px);line-height:1.3;margin:15px 0 10px">Before you seal it.</h2>
+                <p style="font-size:16px;line-height:25px;opacity:0.6;margin:0">A quiet look at your answers. You can still go back.</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:40px;align-items:center">
+                  <div>
+                    <dc-import name="SpiderChart" labels="{{ axisLabelsQ }}" series="{{ reviewSeries }}" show-legend="{{ false }}" hint-size="100%,280px"></dc-import>
+                    <div style="font-size:12px;line-height:18px;opacity:0.55;text-align:center;margin-top:5px">The shape you drew.</div>
+                  </div>
+                  <div>
+                  <sc-for list="{{ reviewRows }}" as="r" hint-placeholder-count="7">
+                    <div style="display:flex;align-items:center;gap:20px;padding:15px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent)">
+                      <span style="font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.65;width:180px;flex-shrink:0">{{ r.label }}</span>
+                      <div style="flex:1;height:2px;background:color-mix(in srgb, var(--hairline) 12%, transparent)">
+                        <div style="height:2px;background:var(--accent-secondary);width:{{ r.pct }}"></div>
+                      </div>
+                      <span style="font-family:var(--font-display);font-weight:700;font-size:20px;line-height:26px;width:44px;text-align:right">{{ r.val }}</span>
+                    </div>
+                  </sc-for>
+                  </div>
+                </div>
+                <sc-for list="{{ reviewOpens }}" as="o" hint-placeholder-count="2">
+                  <div style="margin-top:30px">
+                    <div style="font-size:12px;line-height:18px;opacity:0.55">{{ o.prompt }}</div>
+                    <div style="font-family:var(--font-display);font-style:italic;font-size:20px;line-height:30px;margin-top:8px">&ldquo;{{ o.text }}&rdquo;</div>
+                  </div>
+                </sc-for>
+                <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:50px">
+                  <button class="luxury-btn luxury-btn--md luxury-btn--solid" onClick="{{ submitQuiz }}">Seal &amp; submit</button>
+                  <button class="luxury-btn luxury-btn--md luxury-btn--ghost" onClick="{{ backQ }}">Go back</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ qsDone }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center;padding:60px 0">
+                <svg viewBox="0 0 120 120" style="width:110px;height:110px;display:block;margin:0 auto">
+                  <circle cx="60" cy="60" r="42" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="264" style="animation:drawRing 900ms var(--ease-luxury) both"></circle>
+                  <path d="M44 61 l11 11 l22 -26" fill="none" stroke="var(--text-primary)" stroke-width="1.5" stroke-dasharray="60" style="animation:drawCheck 500ms var(--ease-luxury) 700ms both"></path>
+                </svg>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.25;margin-top:30px;animation:fadeUp 520ms var(--ease-luxury) 200ms both">{{ doneTitle }}</div>
+                <p style="font-size:16px;line-height:25px;opacity:0.6;max-width:460px;margin:15px auto 0;animation:fadeUp 520ms var(--ease-luxury) 350ms both">{{ doneBody }}</p>
+                <div style="margin-top:25px;animation:fadeUp 520ms var(--ease-luxury) 500ms both"><span class="luxury-badge luxury-badge--accent">{{ doneBadge }}</span></div>
+                <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:40px;animation:fadeUp 520ms var(--ease-luxury) 650ms both">
+                  <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+                    <button class="luxury-btn luxury-btn--md luxury-btn--solid" onClick="{{ doneNext }}">{{ nextLabel }}</button>
+                  </sc-if>
+                  <button class="luxury-btn luxury-btn--md luxury-btn--ghost" onClick="{{ goHome }}">Return to dashboard</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ qsLedger }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="position:sticky;top:0;background:var(--surface-page);padding:15px 0;z-index:10">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">{{ ledgerCount }}</span>
+                    <span role="button" tabindex="0" onClick="{{ exitQuiz }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;cursor:pointer" style-hover="opacity:1">Save &amp; exit</span>
+                  </div>
+                  <div style="height:2px;background:color-mix(in srgb, var(--hairline) 12%, transparent);margin-top:10px">
+                    <div style="height:2px;background:var(--accent);width:{{ ledgerPct }};transition:width 280ms var(--ease-luxury)"></div>
+                  </div>
+                </div>
+                <sc-for list="{{ ledgerGroups }}" as="g" hint-placeholder-count="7">
+                  <div style="margin-top:50px">
+                    <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">{{ g.name }}</div>
+                    <div style="height:0.5px;background:var(--hairline);opacity:0.18;margin-top:12px"></div>
+                    <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+                      <div style="padding:25px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 12%, transparent)">
+                        <div style="font-size:18px;line-height:28px;margin-bottom:15px">{{ it.text }}</div>
+                        <div style="display:flex;gap:8px;max-width:420px">
+                          <sc-for list="{{ it.opts }}" as="o" hint-placeholder-count="5">
+                            <div role="button" tabindex="0" onClick="{{ o.pick }}" style="flex:1;height:44px;border:0.5px solid color-mix(in srgb, var(--hairline) 25%, transparent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:18px;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }};transition:background 180ms var(--ease-luxury),color 180ms var(--ease-luxury)" style-hover="border-color:var(--accent)">{{ o.n }}</div>
+                          </sc-for>
+                        </div>
+                        <div style="font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.45;margin-top:8px">{{ it.selLabel }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <div style="margin-top:50px">
+                  <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">In your words</div>
+                  <sc-for list="{{ ledgerOpens }}" as="lo" hint-placeholder-count="2">
+                    <div style="margin-top:30px">
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:32px">{{ lo.prompt }}</div>
+                      <textarea value="{{ lo.value }}" onChange="{{ lo.change }}" placeholder="Write freely — a sentence or two is plenty." style="width:100%;margin-top:15px;background:transparent;border:none;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 35%, transparent);padding:10px 0 15px;font-size:16px;line-height:25px;min-height:90px;resize:vertical;outline:none;color:var(--text-primary)" style-focus="border-bottom-color:var(--accent)"></textarea>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="margin-top:50px">
+                  <sc-if value="{{ hasLedgerErr }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:12px;line-height:18px;color:var(--accent);opacity:0.8;margin-bottom:15px">{{ ledgerErr }}</div>
+                  </sc-if>
+                  <button class="luxury-btn luxury-btn--md luxury-btn--solid" onClick="{{ ledgerSubmit }}">Seal &amp; submit</button>
+                </div>
+              </div>
+            </sc-if>
+
+          </div>
+        </sc-if>
+        <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Results" style="animation:fadeUp 520ms var(--ease-luxury) both">
+            <span role="button" tabindex="0" onClick="{{ resultsBack }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">&larr; Dashboard</span>
+
+            <sc-if value="{{ resLocked }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center;padding:100px 20px">
+                <span class="luxury-badge luxury-badge--outline">Sealed</span>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4vw,36px);line-height:1.3;margin-top:25px">Still sealed.</div>
+                <p style="font-size:16px;line-height:25px;opacity:0.6;max-width:420px;margin:15px auto 0">{{ resName }}&rsquo;s profile becomes visible once People &amp; Culture completes the final review and releases it.</p>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ resOpen }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:40px">
+                  <div>
+                    <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Profile &middot; 2025 Year-End</div>
+                    <h1 style="font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.25;margin:15px 0 5px">{{ resName }}</h1>
+                    <div style="font-size:12px;line-height:18px;opacity:0.55">{{ resSub }}</div>
+                    <sc-if value="{{ hasResNote }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-size:12px;line-height:18px;color:var(--accent);margin-top:6px">{{ resNote }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:52px;line-height:1">{{ resOverall }}</div>
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;margin-top:6px">Overall &middot; of 5.0</div>
+                    <div style="font-size:12px;line-height:18px;color:var(--accent);margin-top:2px">{{ resDelta }}</div>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:30px;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);margin-top:40px">
+                  <sc-for list="{{ layoutTabs }}" as="t" hint-placeholder-count="3">
+                    <span role="button" tabindex="0" onClick="{{ t.pick }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;padding-bottom:12px;cursor:pointer;border-bottom:{{ t.border }};opacity:{{ t.op }};transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">{{ t.label }}</span>
+                  </sc-for>
+                </div>
+
+                <sc-if value="{{ layGallery }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px">
+                    <sc-for list="{{ galleryCards }}" as="gc" hint-placeholder-count="3">
+                      <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px">
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+                          <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">{{ gc.title }}</span>
+                          <span style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:26px">{{ gc.avg }}</span>
+                        </div>
+                        <dc-import name="SpiderChart" labels="{{ axisLabels }}" series="{{ gc.series }}" show-legend="{{ false }}" hint-size="100%,260px" style="margin-top:15px"></dc-import>
+                        <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:10px">{{ gc.cap }}</div>
+                      </div>
+                    </sc-for>
+                    <div style="background:var(--surface-card);border:0.5px solid var(--accent);padding:30px">
+                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+                        <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Profile summary</span>
+                        <span style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:26px">{{ profileAvg }}</span>
+                      </div>
+                      <dc-import name="SpiderChart" labels="{{ axisLabels }}" series="{{ profileSeries }}" benchmark="{{ benchArr }}" show-legend="{{ false }}" hint-size="100%,260px" style="margin-top:15px"></dc-import>
+                      <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:10px">The average of all three perspectives, against the role benchmark (dashed).</div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ layOverlay }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:40px;align-items:start">
+                    <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px">
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">Three perspectives, one chart</span>
+                      <dc-import name="SpiderChart" labels="{{ axisLabels }}" series="{{ overlaySeries }}" benchmark="{{ benchArr }}" hint-size="100%,340px" style="margin-top:15px"></dc-import>
+                    </div>
+                    <div>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">Profile summary &middot; by competency</span>
+                      <div style="margin-top:15px">
+                        <sc-for list="{{ profileRows }}" as="pr" hint-placeholder-count="7">
+                          <div style="display:flex;align-items:center;gap:15px;padding:12px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">
+                            <span style="font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.65;width:120px;flex-shrink:0">{{ pr.label }}</span>
+                            <div style="flex:1;height:2px;background:color-mix(in srgb, var(--hairline) 12%, transparent)">
+                              <div style="height:2px;background:var(--accent);width:{{ pr.pct }}"></div>
+                            </div>
+                            <span style="font-family:var(--font-display);font-weight:700;font-size:18px;line-height:24px;width:38px;text-align:right">{{ pr.val }}</span>
+                            <span style="font-size:11px;line-height:18px;opacity:0.45;width:56px">bm {{ pr.bench }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ layFocus }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px;align-items:start">
+                    <div style="background:var(--surface-card);border:0.5px solid var(--accent);padding:30px">
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Profile summary</span>
+                      <dc-import name="SpiderChart" labels="{{ axisLabels }}" series="{{ profileSeries }}" benchmark="{{ benchArr }}" hint-size="100%,360px" style="margin-top:15px"></dc-import>
+                    </div>
+                    <div style="display:grid;gap:20px">
+                      <sc-for list="{{ galleryCards }}" as="gc" hint-placeholder-count="3">
+                        <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:20px 30px;display:grid;grid-template-columns:1fr 130px;gap:15px;align-items:center">
+                          <div>
+                            <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">{{ gc.title }}</div>
+                            <div style="font-family:var(--font-display);font-weight:700;font-size:28px;line-height:34px;margin-top:6px">{{ gc.avg }}</div>
+                            <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:4px">{{ gc.cap }}</div>
+                          </div>
+                          <dc-import name="SpiderChart" labels="{{ axisLabels }}" series="{{ gc.series }}" show-legend="{{ false }}" show-labels="{{ false }}" hint-size="130px,120px"></dc-import>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px">
+                  <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px">
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Strengths</div>
+                    <sc-for list="{{ strengths }}" as="s" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:15px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">
+                        <div>
+                          <div style="font-family:var(--font-display);font-weight:700;font-size:20px;line-height:26px">{{ s.label }}</div>
+                          <div style="font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.5;margin-top:2px">{{ s.anchor }}</div>
+                        </div>
+                        <span style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:28px">{{ s.val }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px">
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">To cultivate</div>
+                    <sc-for list="{{ growths }}" as="s" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:15px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">
+                        <div>
+                          <div style="font-family:var(--font-display);font-weight:700;font-size:20px;line-height:26px">{{ s.label }}</div>
+                          <div style="font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.5;margin-top:2px">{{ s.anchor }}</div>
+                        </div>
+                        <span style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:28px">{{ s.val }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px">
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Growth &middot; cycle over cycle</div>
+                    <dc-import name="TrendChart" history="{{ trendHistory }}" cycles="{{ trendCycles }}" hint-size="100%,160px" style="margin-top:15px"></dc-import>
+                  </div>
+                </div>
+                <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:20px">Peer data is aggregated from three reviews and anonymized before anyone &mdash; at any level &mdash; reads it.</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="HR Employee Report" style="animation:fadeUp 520ms var(--ease-luxury) both">
+            <span role="button" tabindex="0" onClick="{{ backRoster }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;cursor:pointer;transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">&larr; The review room</span>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:40px">
+              <div>
+                <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Employee report</div>
+                <h1 style="font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.25;margin:15px 0 5px">{{ repName }}</h1>
+                <div style="font-size:12px;line-height:18px;opacity:0.55">{{ repSub }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+                <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+                  <span class="luxury-badge luxury-badge--outline" style="opacity:0.8">{{ repStageLabel }}</span>
+                  <button class="luxury-btn luxury-btn--sm luxury-btn--solid" onClick="{{ repStageGo }}">{{ repStageCta }}</button>
+                </div>
+                <div style="font-size:12px;line-height:18px;opacity:0.55">{{ repStageNote }}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:30px;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);margin-top:40px">
+              <sc-for list="{{ repTabs }}" as="t" hint-placeholder-count="3">
+                <span role="button" tabindex="0" onClick="{{ t.pick }}" style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;padding-bottom:12px;cursor:pointer;border-bottom:{{ t.border }};opacity:{{ t.op }};transition:opacity 280ms var(--ease-luxury)" style-hover="opacity:1">{{ t.label }}</span>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ tabExtract }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px">
+                  <sc-for list="{{ assessorChips }}" as="a" hint-placeholder-count="5">
+                    <span role="button" tabindex="0" onClick="{{ a.pick }}" style="border:0.5px solid color-mix(in srgb, var(--hairline) 30%, transparent);padding:8px 15px;font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;flex-shrink:0;cursor:pointer;background:{{ a.bg }};color:{{ a.fg }};transition:background 180ms var(--ease-luxury),color 180ms var(--ease-luxury)" style-hover="border-color:var(--accent)">{{ a.label }}</span>
+                  </sc-for>
+                </div>
+                <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:15px">{{ rawNote }}</div>
+                <div style="margin-top:20px">
+                  <sc-for list="{{ rawRows }}" as="r" hint-placeholder-count="14">
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:30px;padding:15px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">
+                      <span style="font-size:14px;line-height:22px;opacity:0.8;flex:1">{{ r.q }}</span>
+                      <span style="display:flex;align-items:baseline;gap:10px;flex-shrink:0">
+                        <span style="font-family:var(--font-display);font-weight:700;font-size:22px;line-height:26px">{{ r.val }}</span>
+                        <span style="font-size:11px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.5;width:76px">{{ r.anchor }}</span>
+                      </span>
+                    </div>
+                  </sc-for>
+                </div>
+                <sc-for list="{{ rawOpens }}" as="o" hint-placeholder-count="2">
+                  <div style="margin-top:30px">
+                    <div style="font-size:12px;line-height:18px;opacity:0.55">{{ o.prompt }}</div>
+                    <div style="font-family:var(--font-display);font-style:italic;font-size:20px;line-height:30px;margin-top:8px">&ldquo;{{ o.text }}&rdquo;</div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ hasReflection }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:40px;background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px">
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent)">Employee reflection &middot; after management release</div>
+                    <sc-for list="{{ reflectionRows }}" as="o" hint-placeholder-count="2">
+                      <div style="margin-top:20px">
+                        <div style="font-size:12px;line-height:18px;opacity:0.55">{{ o.prompt }}</div>
+                        <div style="font-family:var(--font-display);font-style:italic;font-size:20px;line-height:30px;margin-top:8px">&ldquo;{{ o.text }}&rdquo;</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ tabReport }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 60px;margin-top:40px">
+                  <div>
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1">{{ repOverall }}</div>
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55;margin-top:8px">Profile overall &middot; of 5.0</div>
+                    <div style="font-size:12px;line-height:18px;color:var(--accent);margin-top:2px">{{ repDelta }}</div>
+                  </div>
+                  <div style="flex:1;min-width:280px;max-width:420px">
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">Growth &middot; cycle over cycle</div>
+                    <dc-import name="TrendChart" history="{{ repTrendHistory }}" cycles="{{ repTrendCycles }}" hint-size="100%,160px" style="margin-top:10px"></dc-import>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px">
+                  <sc-for list="{{ repCards }}" as="rc" hint-placeholder-count="4">
+                    <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:20px">
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">{{ rc.title }}</span>
+                      <dc-import name="SpiderChart" labels="{{ axisLabelsR }}" series="{{ rc.series }}" show-legend="{{ false }}" hint-size="100%,220px" style="margin-top:10px"></dc-import>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="overflow-x:auto;margin-top:40px">
+                  <div style="min-width:720px">
+                    <div style="display:grid;grid-template-columns:2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.9fr 0.7fr;gap:10px;padding-bottom:12px;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 25%, transparent)">
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Competency</span>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Self</span>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Peer</span>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Mgmt</span>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Profile</span>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">Benchmark</span>
+                      <span style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.55">&Delta;</span>
+                    </div>
+                    <sc-for list="{{ compTable }}" as="c" hint-placeholder-count="7">
+                      <div style="display:grid;grid-template-columns:2fr 0.7fr 0.7fr 0.7fr 0.7fr 0.9fr 0.7fr;gap:10px;align-items:baseline;padding:14px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">
+                        <span style="font-size:14px;line-height:22px">{{ c.label }}</span>
+                        <span style="font-size:14px;line-height:22px;opacity:0.7">{{ c.self }}</span>
+                        <span style="font-size:14px;line-height:22px;opacity:0.7">{{ c.peer }}</span>
+                        <span style="font-size:14px;line-height:22px;opacity:0.7">{{ c.mgmt }}</span>
+                        <span style="font-family:var(--font-display);font-weight:700;font-size:18px;line-height:22px">{{ c.prof }}</span>
+                        <span style="font-size:14px;line-height:22px;opacity:0.55">{{ c.bench }}</span>
+                        <span style="font-size:14px;line-height:22px;color:{{ c.gapColor }}">{{ c.gap }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ tabAI }}" hint-placeholder-val="{{ false }}">
+              <div style="max-width:760px">
+                <div style="font-size:12px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--accent);margin-top:40px">AI analysis &middot; draft for human review</div>
+                <sc-for list="{{ aiParas }}" as="p" hint-placeholder-count="2">
+                  <p style="font-size:16px;line-height:28px;opacity:0.85;margin:20px 0 0">{{ p }}</p>
+                </sc-for>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px">
+                  <div>
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">Where they shine</div>
+                    <sc-for list="{{ aiStrengths }}" as="s" hint-placeholder-count="2">
+                      <div style="font-size:14px;line-height:22px;padding:12px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">{{ s }}</div>
+                    </sc-for>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;line-height:18px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:0.65">Where to invest</div>
+                    <sc-for list="{{ aiGrowths }}" as="s" hint-placeholder-count="2">
+                      <div style="font-size:14px;line-height:22px;padding:12px 0;border-bottom:0.5px solid color-mix(in srgb, var(--hairline) 14%, transparent)">{{ s }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="background:var(--surface-card);border:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px;margin-top:40px">
+                  <span class="luxury-badge luxury-badge--accent">Recommendation</span>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:24px;line-height:36px;margin-top:15px">{{ aiRec }}</div>
+                </div>
+                <div style="font-size:12px;line-height:18px;opacity:0.55;margin-top:20px">Generated from the submitted assessments as a reference for the human decision &mdash; never the decision itself.</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+      </main>
+      <footer style="border-top:0.5px solid color-mix(in srgb, var(--hairline) 18%, transparent);padding:30px 20px;text-align:center">
+        <span style="font-size:12px;line-height:18px;opacity:0.55">&copy; MMXXVI Gaia Digital Agency &middot; People &amp; Performance Pilot</span>
+      </footer>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;quizStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;focus&quot;,&quot;ledger&quot;],&quot;default&quot;:&quot;focus&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Questionnaire&quot;},&quot;autoAdvance&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Questionnaire&quot;},&quot;defaultResultsLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;gallery&quot;,&quot;overlay&quot;,&quot;focus&quot;],&quot;default&quot;:&quot;gallery&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Results&quot;},&quot;revealPeerNames&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;HR&quot;}}">
+class Component extends DCLogic {
+  COMPS = [
+    { label: 'Craft', full: 'Craft & Expertise' },
+    { label: 'Communication', full: 'Communication' },
+    { label: 'Collaboration', full: 'Collaboration' },
+    { label: 'Ownership', full: 'Ownership & Reliability' },
+    { label: 'Initiative', full: 'Initiative & Growth' },
+    { label: 'Problem Solving', full: 'Problem Solving' },
+    { label: 'Leadership', full: 'Leadership & Mentoring' }
+  ];
+  ANCHORS = ['Developing', 'Emerging', 'Reliable', 'Strong', 'Exemplary'];
+  QUESTIONS = [
+    { c: 0, self: "I deliver work that consistently meets Gaiada's quality bar.", other: "delivers work that consistently meets Gaiada's quality bar." },
+    { c: 0, self: 'I keep my craft sharp and bring current best practice into projects.', other: 'keeps their craft sharp and brings current best practice into projects.' },
+    { c: 1, self: 'I communicate clearly — in writing, in briefs, and in the room.', other: 'communicates clearly — in writing, in briefs, and in the room.' },
+    { c: 1, self: 'I surface progress and blockers early, before they become surprises.', other: 'surfaces progress and blockers early, before they become surprises.' },
+    { c: 2, self: 'I am easy to build with, across teams and disciplines.', other: 'is easy to build with, across teams and disciplines.' },
+    { c: 2, self: 'I give feedback with care, and receive it with grace.', other: 'gives feedback with care, and receives it with grace.' },
+    { c: 3, self: 'I honor deadlines and the commitments I make.', other: 'honors deadlines and the commitments they make.' },
+    { c: 3, self: 'I own outcomes fully — including the mistakes.', other: 'owns outcomes fully — including the mistakes.' },
+    { c: 4, self: 'I improve things without being asked.', other: 'improves things without being asked.' },
+    { c: 4, self: 'I actively pursue growth beyond my current role.', other: 'actively pursues growth beyond their current role.' },
+    { c: 5, self: 'I turn complex problems into clear, workable plans.', other: 'turns complex problems into clear, workable plans.' },
+    { c: 5, self: 'I stay effective when priorities shift or the brief is ambiguous.', other: 'stays effective when priorities shift or the brief is ambiguous.' },
+    { c: 6, self: 'I make the people around me better.', other: 'makes the people around them better.' },
+    { c: 6, self: 'I can be trusted to lead a project end to end.', other: 'can be trusted to lead a project end to end.' }
+  ];
+  OPENQS = [
+    { self: 'Name one piece of work from this cycle you are quietly proud of.', other: 'Name one thing {f} should be quietly proud of this cycle.' },
+    { self: 'Where do you want to grow most in the next six months?', other: 'Where should {f} focus their growth in the next six months?' }
+  ];
+  QUALQS = [
+    'Looking at your released profile, what result are you most proud of?',
+    'What support would make the next six months your best cycle?'
+  ];
+  PEOPLE = {
+    gm: { id: 'gm', name: 'Putu Widiasa', first: 'Putu', role: 'General Manager', dept: 'Leadership' },
+    pm: { id: 'pm', name: 'Sari Dewanti', first: 'Sari', role: 'Project Manager', dept: 'Delivery' },
+    ai: { id: 'ai', name: 'Arif Nugraha', first: 'Arif', role: 'AI Manager', dept: 'Technology' },
+    web: { id: 'web', name: 'Maya Kirana', first: 'Maya', role: 'Web Developer', dept: 'Engineering' },
+    cre: { id: 'cre', name: 'Dimas Prasetyo', first: 'Dimas', role: 'Creative Designer', dept: 'Creative' },
+    seo: { id: 'seo', name: 'Lena Hartati', first: 'Lena', role: 'SEO Specialist', dept: 'Growth' },
+    smo: { id: 'smo', name: 'Bagus Adi', first: 'Bagus', role: 'Social Media Officer', dept: 'Growth' },
+    hr: { id: 'hr', name: 'Ayu Lestari', first: 'Ayu', role: 'People & Culture', dept: 'Operations' }
+  };
+  SCORES = {
+    web: { self: [3.8, 3.4, 4.0, 4.2, 3.6, 3.9, 3.0], peer: [4.1, 3.6, 4.4, 4.3, 3.8, 4.0, 3.4], mgmt: [4.0, 3.5, 4.2, 4.4, 4.0, 4.1, 3.2], history: [3.2, 3.5, 3.7, 3.9] },
+    cre: { self: [4.4, 3.2, 3.6, 3.1, 4.2, 3.8, 3.3], peer: [4.2, 3.0, 3.7, 3.3, 4.0, 3.6, 3.1], mgmt: [4.3, 3.1, 3.5, 3.2, 4.1, 3.7, 3.0], history: [3.4, 3.5, 3.6, 3.6] },
+    seo: { self: [3.6, 4.0, 3.9, 4.1, 3.4, 3.7, 3.5], peer: [3.7, 4.2, 4.0, 4.2, 3.5, 3.6, 3.6], mgmt: null, history: [3.3, 3.5, 3.7, 3.8] },
+    smo: { self: [3.3, 3.9, 4.1, 3.4, 3.6, 3.2, 3.0], peer: null, mgmt: [3.4, 3.8, 4.0, 3.5, 3.5, 3.3, 3.1], history: [3.0, 3.2, 3.4, 3.5] }
+  };
+  BENCH = {
+    web: [4.0, 3.4, 3.4, 3.8, 3.4, 3.8, 2.8],
+    cre: [4.2, 3.2, 3.4, 3.4, 3.6, 3.4, 2.8],
+    seo: [3.8, 3.6, 3.4, 3.8, 3.4, 3.6, 2.8],
+    smo: [3.6, 4.0, 3.8, 3.6, 3.6, 3.2, 2.8]
+  };
+  CYCLES = ['2024 · I', '2024 · II', '2025 · I', '2025 · II'];
+  PEERS_TO_REVIEW = { web: ['cre', 'seo'], pm: ['ai'] };
+  STAFF = ['web', 'cre', 'seo', 'smo'];
+  PEER_NAMES = { web: ['cre', 'seo', 'smo'], cre: ['web', 'seo', 'smo'] };
+  OPEN_TEXT = {
+    web: {
+      self: ['The Kirana Living checkout rebuild — shipped a week early, zero regressions, and the client renewed on the spot.', 'Technical direction. I want to own architecture decisions for a full project, not just my tickets.'],
+      p0: ['The way she unblocked the whole team during the March launch without making anyone feel slow.', 'Delegating — she quietly absorbs work that other people should be stretched by.'],
+      p1: ['Her code reviews teach. Half of what I know about our stack came from her comments.', 'Speaking up earlier in kickoffs — her best ideas tend to arrive in week two.'],
+      p2: ['Maya is the person you want in the room when production is on fire.', 'Letting go of perfect — some of her polish time belongs to bigger problems.'],
+      mgmt: ['The most dependable pair of hands in engineering — commitments made are commitments kept.', 'Give her a workstream to lead. The leadership score is a ceiling of opportunity, not ability.']
+    },
+    cre: {
+      self: ['The Nusa Coffee rebrand — the client teared up at the reveal.', 'Writing things down. My head runs faster than my handovers.'],
+      p0: ['A visual instinct that elevates every deck he touches.', 'Sharing context earlier — his best work arrives fully formed, but late.'],
+      p1: ['He makes ambitious ideas feel inevitable in front of clients.', 'Slack messages are not documentation — the team needs his thinking on paper.'],
+      p2: ['The bravest creative swings in the studio, and most of them land.', 'Timelines. Brilliance at 11pm on deadline day is still a risk.'],
+      mgmt: ['Portfolio-defining creative work this cycle — twice.', 'Structure and communication. Talent has never been the question.']
+    }
+  };
+  AI_TEXT = {
+    web: {
+      paras: [
+        "Across three vantage points, Maya's profile is unusually consistent — self, peers, and management agree within half a point on every competency. That pattern usually signals honest self-awareness and a reputation that was earned, not performed. Ownership (4.3) and Collaboration (4.2) lead the profile, both comfortably above the Web Developer benchmark.",
+        "The one soft axis is Leadership (3.2) — and the raw text suggests it is a ceiling of opportunity rather than ability: management's own note asks for her to be given a workstream to lead. Notably, peers rate her above her own self-scores on six of seven competencies; the inverse gap on Craft says she holds herself to a stricter bar than the room does. Growth is steady — up 0.7 overall across four cycles, with no regression on any axis."
+      ],
+      rec: 'Advance to the Senior Web Developer track — and commission her first project lead role in Q4 to convert the leadership gap into evidence.'
+    },
+    cre: {
+      paras: [
+        "Dimas's profile is the classic specialist silhouette — exceptional Craft (4.3) and Initiative (4.1) against a visible dip in Communication (3.1) and Ownership (3.2). All three perspectives agree on both the peaks and the valleys, which makes this a reliable read rather than a perception problem.",
+        'The open answers are unanimous to the word: the work is portfolio-defining, and it arrives late with too little context. His growth curve has been flat for two cycles (3.5 → 3.6 → 3.6), which for a talent of this level reads as an environment problem — the craft ceiling is spent, and the next step is operational.'
+      ],
+      rec: 'Hold level this cycle. Pair him with a delivery partner, commission a communication coach, and revisit at year-end — the promotion case is one habit away.'
+    }
+  };
+
+  state = {
+    user: null,
+    screen: 'login',
+    email: '',
+    emailError: '',
+    quiz: null,
+    layout: null,
+    resultsFor: null,
+    report: { emp: 'web', tab: 'extract', assessor: 'self' },
+    released: { web: 2, cre: 1 },
+    qualReq: {},
+    reflections: {},
+    done: { 'self:pm:pm': true, 'mgmt:cre:pm': true }
+  };
+
+  componentDidMount() {
+    try {
+      const raw = localStorage.getItem('gaiada-hr-pilot-v1');
+      if (raw) {
+        const s = JSON.parse(raw);
+        const rel = Object.assign({}, this.state.released, s.released || {});
+        Object.keys(rel).forEach((k) => { rel[k] = rel[k] === true ? 2 : (rel[k] || 0); });
+        this.setState({
+          released: rel,
+          qualReq: Object.assign({}, this.state.qualReq, s.qualReq || {}),
+          reflections: Object.assign({}, this.state.reflections, s.reflections || {}),
+          done: Object.assign({}, this.state.done, s.done || {}),
+          user: s.user || null,
+          screen: s.user ? 'home' : 'login'
+        });
+      }
+    } catch (e) {}
+    this.onKey = (e) => {
+      const q = this.state.quiz;
+      if (!q || this.state.screen !== 'quiz' || q.step !== 'q' || this.quizStyle() !== 'focus') return;
+      if (e.key >= '1' && e.key <= '5') this.pick(parseInt(e.key, 10));
+      else if (e.key === 'ArrowLeft') this.backQ();
+    };
+    document.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onKey);
+    if (this.t) clearTimeout(this.t);
+  }
+
+  quizStyle() { return this.props.quizStyle ?? 'focus'; }
+  autoAdvance() { return this.props.autoAdvance ?? true; }
+  save() {
+    try {
+      localStorage.setItem('gaiada-hr-pilot-v1', JSON.stringify({
+        user: this.state.user, done: this.state.done, released: this.state.released,
+        qualReq: this.state.qualReq, reflections: this.state.reflections
+      }));
+    } catch (e) {}
+  }
+  avg(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
+  fmt(v) { return v.toFixed(1); }
+  profileOf(id) {
+    const sc = this.SCORES[id];
+    const parts = [sc.self, sc.peer, sc.mgmt].filter(Boolean);
+    return this.COMPS.map((_, i) => this.avg(parts.map((p) => p[i])));
+  }
+  complete(id) {
+    const sc = this.SCORES[id];
+    return !!(sc && sc.self && sc.peer && sc.mgmt);
+  }
+  doneKey(type, target) { return type + ':' + target + ':' + this.state.user; }
+  answersByComp(answers) {
+    return this.COMPS.map((c, ci) => {
+      const idx = this.QUESTIONS.map((qs, i) => (qs.c === ci ? i : -1)).filter((i) => i >= 0);
+      const vs = idx.map((i) => answers[i]).filter(Boolean);
+      return vs.length ? this.avg(vs) : 0;
+    });
+  }
+
+  login(id) {
+    this.setState({ user: id, screen: 'home', quiz: null, emailError: '', email: '' }, () => this.save());
+  }
+  signOut() {
+    this.setState({ user: null, screen: 'login', quiz: null }, () => this.save());
+  }
+  goHome() { this.setState({ screen: 'home' }); }
+
+  startQuiz(type, target) {
+    const q = this.state.quiz;
+    if (q && q.type === type && q.target === target) {
+      this.setState({ screen: 'quiz' });
+      return;
+    }
+    this.setState({
+      screen: 'quiz',
+      quiz: { type: type, target: target, step: 'intro', i: 0, oi: 0, answers: new Array(14).fill(0), opens: ['', ''], milestoneDone: false, err: '' }
+    });
+  }
+  setQuiz(patch, cb) {
+    this.setState({ quiz: Object.assign({}, this.state.quiz, patch) }, cb);
+  }
+  beginQuiz() { this.setQuiz(this.state.quiz.type === 'qual' ? { step: 'open', oi: 0 } : { step: 'q' }); }
+  exitQuiz() { this.setState({ screen: 'home' }); }
+  pick(n) {
+    const q = this.state.quiz;
+    if (!q || q.step !== 'q') return;
+    const answers = q.answers.slice();
+    answers[q.i] = n;
+    this.setQuiz({ answers: answers });
+    if (this.autoAdvance()) {
+      if (this.t) clearTimeout(this.t);
+      this.t = setTimeout(() => this.advance(), 340);
+    }
+  }
+  pickLedger(qi, n) {
+    const q = this.state.quiz;
+    if (!q) return;
+    const answers = q.answers.slice();
+    answers[qi] = n;
+    this.setQuiz({ answers: answers, err: '' });
+  }
+  advance() {
+    const q = this.state.quiz;
+    if (!q || q.step !== 'q') return;
+    if (q.i === 6 && !q.milestoneDone) { this.setQuiz({ step: 'milestone' }); return; }
+    if (q.i >= 13) { this.setQuiz({ step: 'open', oi: 0 }); return; }
+    this.setQuiz({ i: q.i + 1 });
+  }
+  milesGo() { this.setQuiz({ step: 'q', i: 7, milestoneDone: true }); }
+  backQ() {
+    const q = this.state.quiz;
+    if (!q) return;
+    if (q.step === 'q' && q.i > 0) this.setQuiz({ i: q.i - 1 });
+    else if (q.step === 'open') {
+      if (q.oi > 0) this.setQuiz({ oi: 0 });
+      else if (q.type === 'qual') this.setQuiz({ step: 'intro' });
+      else this.setQuiz({ step: 'q', i: 13 });
+    } else if (q.step === 'review') this.setQuiz({ step: 'open', oi: 1 });
+  }
+  openChange(e) {
+    const q = this.state.quiz;
+    const opens = q.opens.slice();
+    opens[q.oi] = e.target.value;
+    this.setQuiz({ opens: opens });
+  }
+  openChangeAt(oi, e) {
+    const q = this.state.quiz;
+    const opens = q.opens.slice();
+    opens[oi] = e.target.value;
+    this.setQuiz({ opens: opens });
+  }
+  openNext() {
+    const q = this.state.quiz;
+    if (q.oi === 0) this.setQuiz({ oi: 1 });
+    else if (q.type === 'qual') this.submitQuiz();
+    else this.setQuiz({ step: 'review' });
+  }
+  submitQuiz() {
+    const q = this.state.quiz;
+    const done = Object.assign({}, this.state.done);
+    done[this.doneKey(q.type, q.target)] = true;
+    const patch = { done: done };
+    if (q.type === 'qual') {
+      const reflections = Object.assign({}, this.state.reflections);
+      reflections[q.target] = q.opens.slice();
+      patch.reflections = reflections;
+    }
+    this.setState(patch, () => this.save());
+    this.setQuiz({ step: 'done' });
+  }
+  ledgerSubmit() {
+    const q = this.state.quiz;
+    if (q.answers.some((a) => !a)) {
+      this.setQuiz({ err: 'A few statements are still unanswered — every axis of the chart needs a voice.' });
+      return;
+    }
+    this.submitQuiz();
+  }
+  openResults(id) { this.setState({ screen: 'results', resultsFor: id }); }
+  setLayout(l) { this.setState({ layout: l }); }
+  openReport(id) { this.setState({ screen: 'report', report: { emp: id, tab: 'extract', assessor: 'self' } }); }
+  setTab(t) { this.setState({ report: Object.assign({}, this.state.report, { tab: t }) }); }
+  setAssessor(a) { this.setState({ report: Object.assign({}, this.state.report, { assessor: a }) }); }
+  stageOf(id) {
+    const r = this.state.released[id];
+    return r === true ? 2 : (r || 0);
+  }
+  nextStage(id) {
+    const released = Object.assign({}, this.state.released);
+    released[id] = (this.stageOf(id) + 1) % 3;
+    this.setState({ released: released }, () => this.save());
+  }
+  stageLabel(s) { return s === 2 ? 'Released' : s === 1 ? 'With management' : 'Sealed'; }
+  stageCta(s) { return s === 2 ? 'Seal again' : s === 1 ? 'Release to employee' : 'Release to management'; }
+  requestQual(id) {
+    const qualReq = Object.assign({}, this.state.qualReq);
+    qualReq[id] = true;
+    this.setState({ qualReq: qualReq }, () => this.save());
+  }
+
+  taskList(uid) {
+    const list = [];
+    list.push({ type: 'self', target: uid, kind: 'Self assessment', title: 'Your self portrait', meta: '16 questions · about six minutes' });
+    (this.PEERS_TO_REVIEW[uid] || []).forEach((p) => {
+      list.push({ type: 'peer', target: p, kind: 'Peer review · anonymous', title: this.PEOPLE[p].name, meta: this.PEOPLE[p].role + ' · 16 questions' });
+    });
+    return list;
+  }
+  pendingAfter(type, target) {
+    const uid = this.state.user;
+    const all = this.taskList(uid).concat(
+      uid === 'pm' ? this.STAFF.map((s) => ({ type: 'mgmt', target: s, kind: 'Management assessment', title: this.PEOPLE[s].name })) : []
+    );
+    return all.find((t) => !(t.type === type && t.target === target) && !this.state.done[this.doneKey(t.type, t.target)]) || null;
+  }
+
+  seriesFor(id) {
+    const sc = this.SCORES[id];
+    const p = this.PEOPLE[id];
+    return {
+      self: sc.self ? [{ name: 'Self', color: 'var(--accent-secondary)', values: sc.self }] : null,
+      peer: sc.peer ? [{ name: 'Peers · anonymized', color: '#44403A', values: sc.peer, fillOpacity: 0.08 }] : null,
+      mgmt: sc.mgmt ? [{ name: 'Management', color: 'var(--accent)', values: sc.mgmt }] : null,
+      profile: this.complete(id) ? [{ name: 'Profile of ' + p.first, color: 'var(--accent)', values: this.profileOf(id), fillOpacity: 0.18 }] : null,
+      overlay: [
+        sc.self ? { name: 'Self', color: 'var(--accent-secondary)', values: sc.self, fillOpacity: 0.06 } : null,
+        sc.peer ? { name: 'Peers', color: '#44403A', values: sc.peer, fillOpacity: 0.05 } : null,
+        sc.mgmt ? { name: 'Management', color: 'var(--accent)', values: sc.mgmt, fillOpacity: 0.06 } : null
+      ].filter(Boolean)
+    };
+  }
+  trendFor(id) {
+    const h = this.SCORES[id].history;
+    const xs = h.map((_, i) => 30 + (i * 280) / (h.length - 1));
+    const y = (v) => 90 - ((v - 2.5) * 70) / 2;
+    return {
+      pts: h.map((v, i) => xs[i].toFixed(1) + ',' + y(v).toFixed(1)).join(' '),
+      dots: h.map((v, i) => ({ x: xs[i].toFixed(1), y: y(v).toFixed(1), yv: (y(v) - 10).toFixed(1), label: this.CYCLES[i], val: this.fmt(v) }))
+    };
+  }
+  rawFor(emp, assessor) {
+    const sc = this.SCORES[emp];
+    const seedMap = { self: 1, p0: 2, p1: 3, p2: 4, mgmt: 5 };
+    const base = assessor === 'self' ? sc.self : assessor === 'mgmt' ? sc.mgmt : sc.peer;
+    const seed = seedMap[assessor] || 2;
+    const rows = this.QUESTIONS.map((q, qi) => {
+      const jitter = (((qi * 7 + seed * 13) % 3) - 1) * 0.5;
+      const v = Math.max(1, Math.min(5, Math.round(base[q.c] + jitter)));
+      return {
+        q: assessor === 'self' ? q.self : this.PEOPLE[emp].first + ' ' + q.other,
+        val: v,
+        anchor: this.ANCHORS[v - 1]
+      };
+    });
+    const bank = (this.OPEN_TEXT[emp] || {})[assessor] || ['—', '—'];
+    const first = this.PEOPLE[emp].first;
+    const opens = this.OPENQS.map((oq, i) => ({
+      prompt: assessor === 'self' ? oq.self : oq.other.split('{f}').join(first),
+      text: bank[i]
+    }));
+    return { rows: rows, opens: opens };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const u = st.user ? this.PEOPLE[st.user] : null;
+    const HAIR = 'color-mix(in srgb, var(--hairline) 18%, transparent)';
+    const vals = {
+      isLogin: st.screen === 'login' || !u,
+      isApp: !!u && st.screen !== 'login',
+      email: st.email,
+      emailError: st.emailError,
+      hasEmailError: !!st.emailError,
+      emailChange: (e) => this.setState({ email: e.target.value, emailError: '' }),
+      tryEmail: () => this.setState({ emailError: 'This pilot is by invitation — enter as one of the three profiles below.' }),
+      personas: [
+        { tag: 'Employee', name: 'Maya Kirana', role: 'Web Developer · Engineering', note: 'Complete a self portrait and two peer reviews — then see your released profile.', enter: () => this.login('web') },
+        { tag: 'Manager', name: 'Sari Dewanti', role: 'Project Manager · Delivery', note: 'Assess your team of four, alongside your own reviews.', enter: () => this.login('pm') },
+        { tag: 'People & Culture', name: 'Ayu Lestari', role: 'People & Culture · Operations', note: 'Read every submission, run the analysis, and release results.', enter: () => this.login('hr') }
+      ],
+      goHome: () => this.goHome(),
+      signOut: () => this.signOut(),
+      userName: u ? u.name : '',
+      userFirst: u ? u.first : '',
+      roleTag: u ? (u.id === 'hr' ? 'People & Culture' : u.id === 'pm' ? 'Manager' : 'Employee') : ''
+    };
+
+    // ---- Home ----
+    const isHR = u && u.id === 'hr';
+    const isManager = u && u.id === 'pm';
+    vals.isHRHome = st.screen === 'home' && isHR;
+    vals.isStaffHome = st.screen === 'home' && u && !isHR;
+    vals.isManager = !!isManager;
+    if (u && !isHR) {
+      const defs = this.taskList(u.id);
+      const q = st.quiz;
+      const mkTask = (t) => {
+        const done = !!st.done[this.doneKey(t.type, t.target)];
+        const resume = !done && q && q.type === t.type && q.target === t.target && q.step !== 'intro';
+        return Object.assign({}, t, {
+          done: done, todo: !done,
+          cta: resume ? 'Resume' : 'Begin',
+          go: () => this.startQuiz(t.type, t.target)
+        });
+      };
+      vals.tasks = defs.map(mkTask);
+      if (st.qualReq[u.id]) {
+        const qdone = !!st.done['qual:' + u.id + ':' + u.id];
+        vals.tasks.push({
+          kind: 'Reflection · requested by your manager',
+          title: 'A word on your year',
+          meta: '2 open questions · about two minutes',
+          done: qdone, todo: !qdone,
+          cta: 'Begin',
+          go: () => this.startQuiz('qual', u.id)
+        });
+      }
+      let total = vals.tasks.length, doneN = vals.tasks.filter((t) => t.done).length;
+      if (isManager) {
+        vals.teamRows = this.STAFF.map((sid) => {
+          const done = !!st.done[this.doneKey('mgmt', sid)];
+          const stage = this.stageOf(sid);
+          const canView = this.complete(sid) && stage >= 1;
+          const gotR = !!st.done['qual:' + sid + ':' + sid];
+          return {
+            name: this.PEOPLE[sid].name, role: this.PEOPLE[sid].role,
+            done: done, todo: !done,
+            cta: q && q.type === 'mgmt' && q.target === sid && q.step !== 'intro' && !done ? 'Resume' : 'Begin',
+            go: () => this.startQuiz('mgmt', sid),
+            canView: canView, sealed: !canView,
+            view: () => this.openResults(sid),
+            canAsk: canView && !st.qualReq[sid],
+            ask: () => this.requestQual(sid),
+            asked: !!st.qualReq[sid] && !gotR,
+            gotR: gotR
+          };
+        });
+        total += this.STAFF.length;
+        doneN += this.STAFF.filter((sid) => st.done[this.doneKey('mgmt', sid)]).length;
+      } else vals.teamRows = [];
+      const pct = total ? Math.round((doneN / total) * 100) : 0;
+      vals.progressLabel = doneN + ' of ' + total + ' assessments complete';
+      vals.progressPctLabel = pct + '%';
+      vals.progressPct = pct + '%';
+      vals.homeIntro = isManager
+        ? 'Your own reviews, and four portraits of your team. Each takes about six minutes — the honesty is the hard part.'
+        : 'Three short assessments shape this cycle: your own portrait, and a quiet word on two colleagues. About six minutes each.';
+      const hasResults = !!this.SCORES[u.id];
+      const released = hasResults && this.stageOf(u.id) >= 2;
+      vals.resultsReleased = released;
+      vals.resultsSealed = !released;
+      vals.resultsMeta = released
+        ? 'Released by People & Culture · 12 January MMXXVI'
+        : 'Sealed until People & Culture completes the final review.';
+      vals.viewOwnResults = () => this.openResults(u.id);
+    } else {
+      vals.tasks = []; vals.teamRows = [];
+      vals.progressLabel = ''; vals.progressPctLabel = ''; vals.progressPct = '0%';
+      vals.homeIntro = ''; vals.resultsReleased = false; vals.resultsSealed = true;
+      vals.resultsMeta = ''; vals.viewOwnResults = () => {};
+    }
+    if (isHR) {
+      vals.roster = this.STAFF.map((sid) => {
+        const sc = this.SCORES[sid];
+        const canOpen = this.complete(sid);
+        const missing = !sc.peer ? 'peer reviews' : !sc.mgmt ? 'management review' : '';
+        return {
+          name: this.PEOPLE[sid].name, role: this.PEOPLE[sid].role + ' · ' + this.PEOPLE[sid].dept,
+          selfS: sc.self ? 'Complete' : 'Awaiting',
+          peerS: sc.peer ? '3 of 3' : '0 of 3',
+          mgmtS: sc.mgmt ? 'Complete' : 'Awaiting',
+          overall: canOpen ? this.fmt(this.avg(this.profileOf(sid))) : '—',
+          canOpen: canOpen, pending: !canOpen,
+          note: 'Awaiting ' + missing,
+          stageLabel: this.stageLabel(this.stageOf(sid)),
+          stageCta: this.stageCta(this.stageOf(sid)),
+          stageGo: () => this.nextStage(sid),
+          open: () => this.openReport(sid)
+        };
+      });
+    } else vals.roster = [];
+
+    Object.assign(vals, this.quizVals(HAIR));
+    Object.assign(vals, this.resultsVals());
+    Object.assign(vals, this.reportVals());
+    return vals;
+  }
+
+  quizVals() {
+    const st = this.state;
+    const q = st.quiz;
+    const v = {
+      isQuiz: st.screen === 'quiz' && !!q,
+      qsIntro: false, qsQuestion: false, qsMilestone: false, qsOpen: false, qsReview: false, qsDone: false, qsLedger: false
+    };
+    if (!v.isQuiz) return v;
+    const style = this.quizStyle();
+    const target = this.PEOPLE[q.target];
+    const me = this.PEOPLE[st.user];
+    const isSelf = q.type === 'self';
+    const isQual = q.type === 'qual';
+    v.qsIntro = q.step === 'intro';
+    v.qsMilestone = q.step === 'milestone';
+    v.qsDone = q.step === 'done';
+    if (isQual) {
+      v.qsOpen = q.step === 'open';
+    } else if (style === 'ledger') v.qsLedger = q.step === 'q' || q.step === 'open' || q.step === 'review';
+    else {
+      v.qsQuestion = q.step === 'q';
+      v.qsOpen = q.step === 'open';
+      v.qsReview = q.step === 'review';
+    }
+    v.exitQuiz = () => this.exitQuiz();
+    v.beginQuiz = () => this.beginQuiz();
+    v.quizEyebrow = isQual ? 'Reflection · Requested by your manager' : isSelf ? 'Assessment · Self portrait' : q.type === 'peer' ? 'Peer review · Anonymous' : 'Management assessment';
+    v.quizTitle = isQual ? 'A word on your year.' : isSelf ? 'A portrait of your work.' : q.type === 'peer' ? 'Your view of ' + target.first + '.' : target.first + ', through your eyes.';
+    v.quizIntro = isQual ? 'Your profile is with management. Before the final release, two open questions — your side of the story, in your own words.' : isSelf
+      ? 'Fourteen quiet statements and two open questions. Answer honestly — this is your side of a three-part portrait, and it carries the same weight as the others.'
+      : q.type === 'peer'
+        ? 'Your perspective on ' + target.name + '. Your name is removed before anyone — including management — reads a word of it.'
+        : 'Your assessment of ' + target.name + ' as their manager. It is weighed alongside their self portrait and three anonymized peer reviews.';
+    v.quizAnonNote = q.type === 'peer';
+    v.metaStats = isQual ? [{ v: '2', label: 'Questions' }, { v: '~2', label: 'Minutes' }] : [{ v: '16', label: 'Questions' }, { v: '~6', label: 'Minutes' }, { v: '7', label: 'Competencies' }];
+    v.quizSubject = isSelf ? me.name : target.name + ' · ' + target.role;
+
+    const answered = q.answers.filter(Boolean).length;
+    const pos = q.step === 'q' ? q.i : q.step === 'open' ? 14 + q.oi : 16;
+    v.qPct = isQual ? Math.round((q.oi / 2) * 100) + '%' : Math.round((pos / 16) * 100) + '%';
+    v.qNumLabel = isQual ? 'Question 0' + (q.oi + 1) + ' / 02' : 'Question ' + String(Math.min(pos + 1, 16)).padStart(2, '0') + ' / 16';
+    v.qKey = 'q' + q.i + '-' + q.oi;
+    const dots = [];
+    for (let di = 0; di < 16; di++) {
+      const answeredD = di < 14 ? !!q.answers[di] : !!(q.opens[di - 14] && q.opens[di - 14].length);
+      const currentD = (q.step === 'q' && q.i === di) || (q.step === 'open' && 14 + q.oi === di);
+      dots.push({ bg: currentD ? 'var(--accent-secondary)' : answeredD ? 'var(--accent)' : 'color-mix(in srgb, var(--hairline) 15%, transparent)' });
+    }
+    v.qDots = dots;
+    v.axisLabelsQ = this.COMPS.map((c) => c.label);
+    v.milestoneSeries = [{ name: 'So far', color: 'var(--accent)', values: this.answersByComp(q.answers) }];
+    v.reviewSeries = [{ name: 'Your answers', color: 'var(--accent)', values: this.answersByComp(q.answers) }];
+    const qq = this.QUESTIONS[q.i];
+    v.qComp = qq ? this.COMPS[qq.c].full : '';
+    v.statementText = qq ? (isSelf ? qq.self : target.first + ' ' + qq.other) : '';
+    v.scaleOpts = [1, 2, 3, 4, 5].map((n) => {
+      const sel = q.answers[q.i] === n;
+      return {
+        n: n, label: this.ANCHORS[n - 1],
+        bg: sel ? 'var(--accent)' : 'transparent',
+        fg: sel ? 'var(--text-on-accent)' : 'var(--text-primary)',
+        pick: () => this.pick(n)
+      };
+    });
+    v.canBack = q.step !== 'q' || q.i > 0;
+    v.backQ = () => this.backQ();
+    v.showNext = !this.autoAdvance() && !!q.answers[q.i];
+    v.nextQ = () => this.advance();
+
+    v.milesGo = () => this.milesGo();
+    v.milesBody = 'Seven statements remain. Your pace is perfect — keep the honesty.';
+
+    const oq = this.OPENQS[q.oi];
+    v.openPrompt = isQual ? this.QUALQS[q.oi] : oq ? (isSelf ? oq.self : oq.other.split('{f}').join(target.first)) : '';
+    v.openValue = q.opens[q.oi] || '';
+    v.openChange = (e) => this.openChange(e);
+    v.openNext = () => this.openNext();
+    v.openCta = q.oi === 0 ? 'Continue' : (isQual ? 'Seal & submit' : 'Review answers');
+
+    v.reviewRows = this.COMPS.map((c, ci) => {
+      const idx = this.QUESTIONS.map((qs, i) => (qs.c === ci ? i : -1)).filter((i) => i >= 0);
+      const vs = idx.map((i) => q.answers[i]).filter(Boolean);
+      const m = vs.length ? this.avg(vs) : 0;
+      return { label: c.full, val: this.fmt(m), pct: (m / 5) * 100 + '%' };
+    });
+    v.reviewOpens = this.OPENQS.map((o, i) => ({
+      prompt: isSelf ? o.self : o.other.split('{f}').join(target.first),
+      text: q.opens[i] || '—'
+    }));
+    v.submitQuiz = () => this.submitQuiz();
+
+    v.doneTitle = 'Thank you, ' + me.first + '.';
+    v.doneBody = isQual
+      ? 'Your reflection is attached to your profile for the final review.'
+      : isSelf
+      ? 'Your self portrait is sealed — visible only to People & Culture until release day.'
+      : q.type === 'peer'
+        ? 'Your review of ' + target.first + ' is sealed and anonymized. Not even management will know it was you.'
+        : 'Your assessment of ' + target.first + ' is sealed alongside their self portrait and peer reviews.';
+    v.doneBadge = isQual ? 'Reflection · Complete' : isSelf ? 'Self assessment · Complete' : q.type === 'peer' ? 'Peer review · Sealed' : 'Management assessment · Complete';
+    const next = this.pendingAfter(q.type, q.target);
+    v.hasNext = !!next;
+    v.nextLabel = next ? 'Next · ' + next.kind.split('·')[0].trim() + (next.type === 'self' ? '' : ' — ' + this.PEOPLE[next.target].first) : '';
+    v.doneNext = next ? () => this.startQuiz(next.type, next.target) : () => {};
+
+    // ledger
+    v.ledgerCount = 'Answered ' + answered + ' / 14';
+    v.ledgerPct = Math.round((answered / 14) * 100) + '%';
+    v.ledgerGroups = this.COMPS.map((c, ci) => ({
+      name: c.full,
+      items: this.QUESTIONS.map((qs, qi) => ({ qs: qs, qi: qi })).filter((x) => x.qs.c === ci).map((x) => {
+        const sel = q.answers[x.qi];
+        return {
+          text: isSelf ? x.qs.self : target.first + ' ' + x.qs.other,
+          selLabel: sel ? sel + ' · ' + this.ANCHORS[sel - 1] : 'Select 1 – 5 · Developing to Exemplary',
+          opts: [1, 2, 3, 4, 5].map((n) => ({
+            n: n,
+            bg: sel === n ? 'var(--accent)' : 'transparent',
+            fg: sel === n ? 'var(--text-on-accent)' : 'var(--text-primary)',
+            pick: () => this.pickLedger(x.qi, n)
+          }))
+        };
+      })
+    }));
+    v.ledgerOpens = this.OPENQS.map((o, i) => ({
+      prompt: isSelf ? o.self : o.other.split('{f}').join(target.first),
+      value: q.opens[i] || '',
+      change: (e) => this.openChangeAt(i, e)
+    }));
+    v.ledgerErr = q.err || '';
+    v.hasLedgerErr = !!q.err;
+    v.ledgerSubmit = () => this.ledgerSubmit();
+    return v;
+  }
+
+  resultsVals() {
+    const st = this.state;
+    const v = { isResults: st.screen === 'results' && !!st.resultsFor, resLocked: false, resOpen: false };
+    if (!v.isResults) return v;
+    const id = st.resultsFor;
+    const p = this.PEOPLE[id];
+    const isHR = st.user === 'hr';
+    const stage = this.stageOf(id);
+    const isOwn = st.user === id;
+    const isMgrOf = st.user === 'pm' && this.STAFF.indexOf(id) >= 0;
+    const open = this.complete(id) && (isHR || (isOwn && stage >= 2) || (isMgrOf && stage >= 1));
+    v.resLocked = !open;
+    v.resOpen = open;
+    v.resName = p.name;
+    v.resultsBack = () => this.goHome();
+    if (!open) return v;
+    const profile = this.profileOf(id);
+    const overall = this.avg(profile);
+    const h = this.SCORES[id].history;
+    const delta = overall - h[h.length - 2];
+    v.resSub = p.role + ' · ' + p.dept + (stage >= 2 ? ' · Released 12 January MMXXVI' : ' · With management');
+    v.hasResNote = !isOwn && stage === 1;
+    v.resNote = v.hasResNote ? 'Visible to management only — not yet released to ' + p.first + '.' : '';
+    v.resOverall = this.fmt(overall);
+    v.resDelta = (delta >= 0 ? '+' : '−') + this.fmt(Math.abs(delta)) + ' vs previous cycle';
+    v.axisLabels = this.COMPS.map((c) => c.label);
+    const ser = this.seriesFor(id);
+    const layout = st.layout ?? (this.props.defaultResultsLayout ?? 'gallery');
+    v.layGallery = layout === 'gallery';
+    v.layOverlay = layout === 'overlay';
+    v.layFocus = layout === 'focus';
+    v.layoutTabs = [
+      { label: 'Gallery', key: 'gallery' }, { label: 'Overlay', key: 'overlay' }, { label: 'Profile focus', key: 'focus' }
+    ].map((t) => ({
+      label: t.label,
+      border: layout === t.key ? '1px solid var(--accent)' : '1px solid transparent',
+      op: layout === t.key ? 1 : 0.55,
+      pick: () => this.setLayout(t.key)
+    }));
+    const sc = this.SCORES[id];
+    v.galleryCards = [
+      { title: 'Self portrait', avg: this.fmt(this.avg(sc.self)), series: ser.self, cap: 'How ' + p.first + ' sees the year.' },
+      { title: 'Peer review', avg: this.fmt(this.avg(sc.peer)), series: ser.peer, cap: '3 reviewers · identities protected' },
+      { title: 'Management', avg: this.fmt(this.avg(sc.mgmt)), series: ser.mgmt, cap: 'One voice, weighed equally.' }
+    ];
+    v.profileSeries = ser.profile;
+    v.overlaySeries = ser.overlay;
+    v.benchArr = this.BENCH[id];
+    v.profileAvg = this.fmt(overall);
+    const ranked = profile.map((val, i) => ({ val: val, i: i })).sort((a, b) => b.val - a.val);
+    v.strengths = ranked.slice(0, 2).map((r) => ({ label: this.COMPS[r.i].full, val: this.fmt(r.val), anchor: this.ANCHORS[Math.min(4, Math.round(r.val) - 1)] }));
+    v.growths = ranked.slice(-2).reverse().map((r) => ({ label: this.COMPS[r.i].full, val: this.fmt(r.val), anchor: this.ANCHORS[Math.min(4, Math.round(r.val) - 1)] }));
+    v.profileRows = this.COMPS.map((c, i) => ({
+      label: c.label, val: this.fmt(profile[i]), pct: (profile[i] / 5) * 100 + '%', bench: this.fmt(this.BENCH[id][i])
+    }));
+    v.trendHistory = this.SCORES[id].history;
+    v.trendCycles = this.CYCLES;
+    return v;
+  }
+
+  reportVals() {
+    const st = this.state;
+    const v = { isReport: st.screen === 'report' && st.user === 'hr', tabExtract: false, tabReport: false, tabAI: false };
+    if (!v.isReport) return v;
+    const id = st.report.emp;
+    const p = this.PEOPLE[id];
+    const sc = this.SCORES[id];
+    const profile = this.profileOf(id);
+    const overall = this.avg(profile);
+    const h = sc.history;
+    const delta = overall - h[h.length - 2];
+    v.backRoster = () => this.goHome();
+    v.repName = p.name;
+    v.repSub = p.role + ' · ' + p.dept + ' · 2025 Year-End cycle';
+    const stage = this.stageOf(id);
+    v.repStageLabel = this.stageLabel(stage);
+    v.repStageCta = this.stageCta(stage);
+    v.repStageGo = () => this.nextStage(id);
+    v.repStageNote = stage === 0
+      ? 'Visible to People & Culture only.'
+      : stage === 1
+        ? 'Visible to ' + p.first + "'s manager — awaiting reflection and final release."
+        : 'Released — visible to ' + p.first + ' and their manager.';
+    const tab = st.report.tab;
+    v.tabExtract = tab === 'extract';
+    v.tabReport = tab === 'report';
+    v.tabAI = tab === 'ai';
+    v.repTabs = [
+      { label: 'Extraction', key: 'extract' }, { label: 'Clean report', key: 'report' }, { label: 'AI analysis', key: 'ai' }
+    ].map((t) => ({
+      label: t.label,
+      border: tab === t.key ? '1px solid var(--accent)' : '1px solid transparent',
+      op: tab === t.key ? 1 : 0.55,
+      pick: () => this.setTab(t.key)
+    }));
+
+    const reveal = this.props.revealPeerNames ?? false;
+    const peerIds = this.PEER_NAMES[id] || [];
+    const assessors = [
+      { key: 'self', label: 'Self · ' + p.first },
+      { key: 'p0', label: reveal ? peerIds[0] ? this.PEOPLE[peerIds[0]].name : 'Peer A' : 'Peer A' },
+      { key: 'p1', label: reveal ? peerIds[1] ? this.PEOPLE[peerIds[1]].name : 'Peer B' : 'Peer B' },
+      { key: 'p2', label: reveal ? peerIds[2] ? this.PEOPLE[peerIds[2]].name : 'Peer C' : 'Peer C' },
+      { key: 'mgmt', label: 'Management · Sari' }
+    ];
+    v.assessorChips = assessors.map((a) => ({
+      label: a.label,
+      bg: st.report.assessor === a.key ? 'var(--text-primary)' : 'transparent',
+      fg: st.report.assessor === a.key ? 'var(--surface-page)' : 'var(--text-primary)',
+      pick: () => this.setAssessor(a.key)
+    }));
+    const raw = this.rawFor(id, st.report.assessor);
+    v.rawRows = raw.rows;
+    v.rawOpens = raw.opens;
+    v.rawNote = reveal
+      ? 'Peer identities are visible — the anonymity veil is lifted for this session only.'
+      : 'Peer identities are masked. Raw submissions are visible to People & Culture only.';
+    const refl = st.reflections[id];
+    v.hasReflection = !!refl && !!(refl[0] || refl[1]);
+    v.reflectionRows = refl ? this.QUALQS.map((qq, i) => ({ prompt: qq, text: refl[i] || '—' })) : [];
+
+    v.repOverall = this.fmt(overall);
+    v.repDelta = (delta >= 0 ? '+' : '−') + this.fmt(Math.abs(delta)) + ' vs previous cycle';
+    v.axisLabelsR = this.COMPS.map((c) => c.label);
+    const ser = this.seriesFor(id);
+    v.repCards = [
+      { title: 'Self', series: ser.self }, { title: 'Peers', series: ser.peer },
+      { title: 'Management', series: ser.mgmt }, { title: 'Profile summary', series: ser.profile }
+    ];
+    v.repBench = this.BENCH[id];
+    v.compTable = this.COMPS.map((c, i) => {
+      const gap = profile[i] - this.BENCH[id][i];
+      return {
+        label: c.full,
+        self: this.fmt(sc.self[i]), peer: this.fmt(sc.peer[i]), mgmt: this.fmt(sc.mgmt[i]),
+        prof: this.fmt(profile[i]), bench: this.fmt(this.BENCH[id][i]),
+        gap: (gap >= 0 ? '+' : '−') + this.fmt(Math.abs(gap)),
+        gapColor: gap >= 0 ? 'var(--accent)' : 'color-mix(in srgb, var(--text-primary) 55%, transparent)'
+      };
+    });
+    v.repTrendHistory = sc.history;
+    v.repTrendCycles = this.CYCLES;
+
+    const ai = this.AI_TEXT[id] || { paras: ['Analysis pending — insufficient data.'], rec: '—' };
+    v.aiParas = ai.paras;
+    v.aiRec = ai.rec;
+    const ranked = profile.map((val, i) => ({ val: val, i: i })).sort((a, b) => b.val - a.val);
+    v.aiStrengths = ranked.slice(0, 2).map((r) => this.COMPS[r.i].full + ' — ' + this.fmt(r.val) + ' · ' + (r.val >= this.BENCH[id][r.i] ? 'above' : 'near') + ' benchmark');
+    v.aiGrowths = ranked.slice(-2).reverse().map((r) => this.COMPS[r.i].full + ' — ' + this.fmt(r.val) + ' · benchmark ' + this.fmt(this.BENCH[id][r.i]));
+    return v;
+  }
+}
+</script>
+</body>
+</html>

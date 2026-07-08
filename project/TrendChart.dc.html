@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/luxury-minimalist-design-system-c156e5b1-7edc-4777-82f1-e102cdc8a274/tokens/spacing.css">
+</helmet>
+<div style="width:100%">
+  <div style="position:relative">
+    <svg viewBox="0 0 340 132" style="width:100%;height:auto;display:block">
+      <sc-for list="{{ grid }}" as="g" hint-placeholder-count="4">
+        <line x1="26" y1="{{ g.y }}" x2="312" y2="{{ g.y }}" stroke="var(--hairline)" stroke-opacity="0.12" stroke-width="0.5"></line>
+      </sc-for>
+      <polygon points="{{ areaPoints }}" fill="{{ color }}" fill-opacity="0.05" style="opacity:{{ areaOp }};transition:opacity 520ms var(--ease-luxury)"></polygon>
+      <polyline points="{{ linePoints }}" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-dasharray="{{ dashL }}" stroke-dashoffset="{{ dashOff }}"></polyline>
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+        <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.ringR }}" fill="none" stroke="{{ color }}" stroke-width="0.75" opacity="{{ d.op }}" style="transition:opacity 280ms var(--ease-luxury)"></circle>
+        <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.hr }}" fill="var(--surface-card)" opacity="{{ d.op }}"></circle>
+        <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ color }}" opacity="{{ d.op }}" style="transition:opacity 280ms var(--ease-luxury)"></circle>
+      </sc-for>
+      <sc-for list="{{ hits }}" as="h" hint-placeholder-count="4">
+        <circle cx="{{ h.x }}" cy="{{ h.y }}" r="16" fill="transparent" onMouseEnter="{{ h.enter }}" onMouseLeave="{{ leaveAll }}"></circle>
+      </sc-for>
+    </svg>
+    <sc-for list="{{ grid }}" as="g" hint-placeholder-count="4">
+      <div style="position:absolute;left:{{ g.lx }};top:{{ g.ly }};transform:translate(-100%,-50%);font-family:var(--font-body);font-size:8px;color:var(--text-primary);opacity:0.35;pointer-events:none">{{ g.label }}</div>
+    </sc-for>
+    <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+      <div style="position:absolute;left:{{ d.lx }};top:{{ d.vly }};transform:translate(-50%,-100%);font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--text-primary);opacity:{{ d.top }};white-space:nowrap;pointer-events:none;transition:opacity 280ms var(--ease-luxury)">{{ d.val }}</div>
+      <div style="position:absolute;left:{{ d.lx }};top:{{ d.cly }};transform:translate(-50%,0);font-family:var(--font-body);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-primary);opacity:{{ d.lop }};white-space:nowrap;pointer-events:none;transition:opacity 280ms var(--ease-luxury)">{{ d.cyc }}</div>
+    </sc-for>
+  </div>
+  <div style="min-height:18px;text-align:center;font-family:var(--font-body);font-size:11px;line-height:18px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-primary);opacity:0.7;margin-top:4px">{{ detailText }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:440,&quot;height&quot;:180},&quot;history&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;number[]&quot;},&quot;cycles&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;color&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;&quot;,&quot;options&quot;:[&quot;#6E5A43&quot;,&quot;#A39174&quot;,&quot;#1A1916&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { t: 0, hover: -1 };
+  componentDidMount() {
+    const start = performance.now();
+    const dur = 1100;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      this.setState({ t: 1 - Math.pow(1 - p, 3) });
+      if (p < 1) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+  fmt(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  px(x) { return ((x / 340) * 100).toFixed(2) + '%'; }
+  py(y) { return ((y / 132) * 100).toFixed(2) + '%'; }
+  renderVals() {
+    const history = this.props.history ?? [];
+    const cycles = this.props.cycles ?? [];
+    const color = this.props.color ?? 'var(--accent)';
+    const t = this.state.t;
+    const hover = this.state.hover;
+    const n = history.length;
+    if (n < 2) return { grid: [], dots: [], hits: [], areaPoints: '', linePoints: '', dashL: 0, dashOff: 0, areaOp: 0, color, detailText: '', leaveAll: () => {} };
+    let lo = Math.min.apply(null, history) - 0.6;
+    let hi = Math.max.apply(null, history) + 0.5;
+    lo = Math.floor(lo * 2) / 2;
+    hi = Math.ceil(hi * 2) / 2;
+    const y = (v) => 102 - ((v - lo) * 84) / (hi - lo);
+    const xs = (i) => 44 + (i * 262) / (n - 1);
+    const pts = history.map((v, i) => ({ x: xs(i), y: y(v) }));
+    let L = 0;
+    for (let i = 1; i < n; i++) L += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    const grid = [];
+    for (let g = lo + 0.5; g < hi + 0.001; g += 0.5) {
+      grid.push({ y: y(g).toFixed(1), lx: this.px(23), ly: this.py(y(g)), label: g.toFixed(1) });
+    }
+    const dots = pts.map((p, i) => {
+      const isLast = i === n - 1;
+      const hot = i === hover;
+      const visible = t >= i / (n - 1) - 0.001;
+      return {
+        x: p.x.toFixed(1), y: p.y.toFixed(1),
+        lx: this.px(p.x),
+        vly: this.py(p.y - 8),
+        cly: this.py(114),
+        r: isLast ? 4 : hot ? 3.5 : 2.5,
+        hr: isLast ? 6.5 : 5,
+        ringR: isLast ? 8 : 0,
+        op: visible ? 1 : 0,
+        val: this.fmt(history[i]),
+        top: visible ? (hot || isLast ? 1 : 0.55) : 0,
+        cyc: cycles[i] || '',
+        lop: hot ? 0.9 : 0.5
+      };
+    });
+    const hits = pts.map((p, i) => ({ x: p.x.toFixed(1), y: p.y.toFixed(1), enter: () => this.setState({ hover: i }) }));
+    const areaPoints = pts.map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + ' ' + pts[n - 1].x.toFixed(1) + ',102 ' + pts[0].x.toFixed(1) + ',102';
+    let detailText;
+    if (hover >= 0) {
+      const d = hover > 0 ? history[hover] - history[hover - 1] : null;
+      detailText = (cycles[hover] || '') + ' — ' + this.fmt(history[hover]) + (d == null ? '' : ' · ' + (d >= 0 ? '+' : '−') + this.fmt(Math.abs(d)) + ' vs previous');
+    } else {
+      const total = history[n - 1] - history[0];
+      detailText = (total >= 0 ? '+' : '−') + this.fmt(Math.abs(total)) + ' across ' + n + ' cycles';
+    }
+    return {
+      grid, dots, hits, areaPoints,
+      linePoints: pts.map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' '),
+      dashL: Math.ceil(L),
+      dashOff: (L * (1 - t)).toFixed(1),
+      areaOp: t,
+      color,
+      detailText,
+      leaveAll: () => this.setState({ hover: -1 })
+    };
+  }
+}
+</script>
+</body>
+</html>
